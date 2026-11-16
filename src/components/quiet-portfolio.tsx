@@ -189,8 +189,8 @@ const QPT_CSS = `
 .qpt-role-co{font-size:15px;font-weight:500;line-height:1.4}
 a.qpt-role-co{text-decoration:underline;text-decoration-color:var(--qpt-faint);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s,color .2s}
 a.qpt-role-co:hover{text-decoration-color:currentColor}
-.qpt-role-sum a{color:var(--qpt-fg);text-decoration:underline;text-decoration-color:var(--qpt-faint);text-underline-offset:3px;transition:text-decoration-color .2s}
-.qpt-role-sum a:hover{text-decoration-color:currentColor}
+.qpt-about a,.qpt-role-sum a{color:var(--qpt-fg);text-decoration:underline;text-decoration-color:var(--qpt-faint);text-underline-offset:3px;transition:text-decoration-color .2s}
+.qpt-about a:hover,.qpt-role-sum a:hover{text-decoration-color:currentColor}
 .qpt-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .qpt-fold[data-open="true"]{grid-template-rows:1fr}
 .qpt-fold>div{overflow:hidden;min-height:0}

@@ -182,11 +182,17 @@ const education: QuietRole[] = [
 const about = (
   <>
     <p>
-      I'm a computer science and engineering student at Ohio State, specializing in AI with a minor in business. I work across
+      I'm a computer science and engineering student at THE Ohio State University, specializing in AI with a minor in business. I work across
       full-stack development, infrastructure, and AI engineering: I help run a web app that hundreds of students use, manage the
       AWS setup behind it, and build AI tools at hackathons.
     </p>
-    <p>In my free time, I enjoy reading philosophy, making pizza, and playing pickleball.</p>
+    <p>
+      In my free time, I enjoy reading, making{" "}
+      <a href="https://doughguy.co/" target="_blank" rel="noreferrer">
+        pizza
+      </a>
+      , and playing pickleball.
+    </p>
   </>
 )
 
