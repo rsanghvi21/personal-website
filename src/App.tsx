@@ -3,7 +3,7 @@ import QuietPortfolio, { type QuietProject, type QuietRole } from "./components/
 // All site content lives here. Edit, push to main, and the site redeploys.
 
 const currentRole: QuietRole = {
-  title: "Undergraduate Teaching Assistant",
+  title: "Teaching Assistant & Web Developer",
   company: "Ohio State, Engineering Education",
   period: "Aug 2025 – Present",
   location: "Columbus, OH",
@@ -11,16 +11,22 @@ const currentRole: QuietRole = {
 
 const previousRoles: QuietRole[] = [
   {
-    title: "IT Engineer Intern",
-    company: "The J.M. Smucker Company",
+    title: "IT Engineer Intern, Infrastructure",
+    company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
   },
   {
-    title: "Virtual Reality Developer Intern",
+    title: "VR Developer Intern",
     company: "DXFactor",
     period: "Jun – Aug 2025",
-    location: "McLean, VA",
+    location: "Remote",
+  },
+  {
+    title: "Electronics Assembler",
+    company: "Darrah Electric Company",
+    period: "Jun – Aug 2024",
+    location: "Cleveland, OH",
   },
 ]
 
@@ -28,10 +34,18 @@ const projects: QuietProject[] = [
   {
     name: "Distill",
     description:
-      "Compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier drops filler, which cuts prompts by 68% while keeping 99% accuracy on LongBench V2.",
+      "Compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier drops filler, which cuts prompts by 68% while keeping 99% accuracy on LongBench V2. Built with two teammates at NexHacks at Carnegie Mellon, where it placed 3rd in The Token Company sponsor track.",
     year: "2026",
     tags: ["PyTorch", "BERT", "LLMs"],
     hue: 205,
+  },
+  {
+    name: "Donor impact platform",
+    description:
+      "Built in 24 hours by a team of four at JPMorganChase's Code for Good, for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
+    year: "2026",
+    tags: ["React", "Supabase", "RAG"],
+    hue: 170,
   },
   {
     name: "BuckeyeGrub",
@@ -89,7 +103,10 @@ const about = (
       to 200 across 17 sites. At Ohio State I help run the AWS setup behind the engineering robotics store, using Terraform, ECS,
       and RDS, and I teach C/C++ and MATLAB labs. Before that I built VR apps in Unity for the Meta Quest 3.
     </p>
-    <p>Most days I'm writing Python, TypeScript, or C++.</p>
+    <p>
+      I'm an AWS Certified Cloud Practitioner, and I've mentored FIRST robotics teams since 2024. Most days I'm writing Python,
+      TypeScript, or C++.
+    </p>
   </>
 )
 
