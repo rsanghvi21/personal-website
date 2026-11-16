@@ -157,8 +157,8 @@ const QPT_CSS = `
 .qpt-avatar:hover{transform:rotate(-6deg) scale(1.05)}
 .qpt-avatar-clip{width:56px;height:56px;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px var(--qpt-line)}
 .qpt-avatar-clip>*{width:56px;height:56px;object-fit:cover}
-.qpt-dot{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:999px;background:var(--qpt-accent);box-shadow:0 0 0 2.5px var(--qpt-bg)}
-.qpt-dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--qpt-accent);animation:qpt-ping 2.4s cubic-bezier(0,0,.2,1) infinite}
+.qpt-dot{position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 2.5px var(--qpt-bg)}
+.qpt-dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#22c55e;animation:qpt-ping 2.4s cubic-bezier(0,0,.2,1) infinite}
 .qpt-intro p{margin:0;font-size:17px;line-height:1.55;color:var(--qpt-muted);text-wrap:pretty}
 .qpt-intro strong{color:var(--qpt-fg);font-weight:600}
 .qpt-status{display:block;margin-top:6px;font-size:13px;color:var(--qpt-faint)}
