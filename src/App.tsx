@@ -159,11 +159,6 @@ const highlights: QuietHighlight[] = [
     href: "https://cp.certmetrics.com/amazon/en/public/verify/credential/eff296120a524ab497caa85588d90c0d",
   },
   {
-    title: "Dean's List",
-    detail: "The Ohio State University, all 5 semesters",
-    date: "2024 – 2026",
-  },
-  {
     title: "3rd place, The Token Company sponsor track",
     detail: "NexHacks at Carnegie Mellon, for Distill",
     date: "Jan 2026",
@@ -178,7 +173,7 @@ const education: QuietRole[] = [
     period: "Aug 2024 – May 2028",
     location: "Columbus, OH",
     summary:
-      "Specialization in AI, minor in business. GPA 3.7, Dean's List all 5 semesters. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
+      "Specialization in AI, minor in business. GPA 3.7. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
   },
 ]
 
