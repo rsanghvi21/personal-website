@@ -79,18 +79,24 @@ const projects: QuietProject[] = [
 const about = (
   <>
     <p>
-      I'm a computer science and engineering student at Ohio State, specializing in AI with a minor in business. Most of what I
-      build involves putting language models to work, and then setting up the infrastructure that keeps those tools running.
+      I'm a computer science and engineering student at Ohio State, specializing in AI with a minor in business. I work across
+      three areas: full-stack development, infrastructure, and AI engineering.
     </p>
     <p>
-      This past summer at Smucker I wrote a PowerShell pipeline with Intune and Autopilot that took device rollouts from 40 a month
-      to 200 across 17 sites. At Ohio State I help run the AWS setup behind the engineering robotics store, using Terraform, ECS,
-      and RDS, and I teach C/C++ and MATLAB labs. Before that I built VR apps in Unity for the Meta Quest 3.
+      Full stack: I maintain the robotics store web app that 400+ first-year engineering students order parts from, adding the
+      features students and faculty ask for in Vue, TypeScript, and Node. At hackathons I've built React and FastAPI apps on
+      PostgreSQL and Supabase.
     </p>
     <p>
-      I'm an AWS Certified Cloud Practitioner, and I've mentored FIRST robotics teams since 2024. Most days I'm writing Python,
-      TypeScript, or C++.
+      Infrastructure: I run that same app's AWS setup with Terraform and Docker, including ECS, RDS, Lambda, and CloudWatch. At
+      Smucker I wrote a PowerShell pipeline on Intune and Autopilot that took device rollouts from 40 a month to 200 across 17
+      sites, and I led the move to a new Zabbix monitoring instance. I'm an AWS Certified Cloud Practitioner.
     </p>
+    <p>
+      AI engineering: Distill fine-tunes BERT to cut LLM prompts by 68%, LeadForge coordinates six LangGraph agents, and BuckeyeGrub
+      plans meals with Gemini. At DXFactor I connected Whisper and GPT to a voice chatbot inside a Quest 3 VR app.
+    </p>
+    <p>I also teach C/C++ and MATLAB labs and mentor FIRST robotics teams.</p>
   </>
 )
 
@@ -129,6 +135,7 @@ export default function App() {
       email="rahulksanghvi21@gmail.com"
       status="CSE at Ohio State, class of 2028"
       accent="#b4363f"
+      defaultTheme="dark"
       avatar={<Monogram />}
       currentRole={currentRole}
       previousRoles={previousRoles}
