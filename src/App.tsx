@@ -96,7 +96,10 @@ const about = (
       system of six LangGraph agents, and BuckeyeGrub, which plans meals with Gemini. At DXFactor, I connected Whisper and GPT to a
       voice chatbot inside a Quest 3 VR app.
     </p>
-    <p>Outside of that, I teach C/C++ and MATLAB labs and mentor FIRST robotics teams.</p>
+    <p>
+      Outside of that, I teach C/C++ and MATLAB labs and mentor FIRST robotics teams. In my free time, I enjoy reading philosophy,
+      making pizza, and playing pickleball.
+    </p>
   </>
 )
 
