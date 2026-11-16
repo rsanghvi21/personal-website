@@ -2,11 +2,11 @@
 
 // Adapted from Quiet Portfolio Template by Kedhareswer Naidu (MIT, see LICENSE-template).
 // Quiet Portfolio Template — a whole minimal personal site in one component.
-// A floating pill nav (Home / Essays / ⌘K / theme), a hand-drawn avatar next to
-// a one-line intro, the current role with every previous one folded underneath,
-// a "what I do" note, a list of recent work that opens in place and shows a
-// generated cover under the pointer, an essay index with a reader, a command
-// palette over all of it, and a footer that keeps your local time.
+// A floating pill nav (Home / ⌘K / theme), an avatar next to a one-line intro,
+// the current role with every previous one folded underneath, a "what I do"
+// note, a list of recent work that opens in place and shows a generated cover
+// under the pointer, a command palette over all of it, and a footer that keeps
+// your local time. (The template's essays section has been removed.)
 //
 // Everything is drawn in this file: the avatar and project covers are SVG, the
 // type is the system stack, and nothing loads at runtime. Pass your own content
@@ -31,16 +31,6 @@ export type QuietProject = {
   hue?: number
 }
 
-export type QuietEssay = {
-  slug: string
-  title: string
-  /** ISO date, e.g. "2026-08-14". */
-  date: string
-  summary?: string
-  /** One string per block. "## " starts a heading, "> " a quote, "- " a list item. */
-  body: string[]
-}
-
 export type QuietLink = { label: string; href: string }
 
 export interface QuietPortfolioTemplateProps {
@@ -59,7 +49,6 @@ export interface QuietPortfolioTemplateProps {
   previousRoles?: QuietRole[]
   about?: React.ReactNode
   projects?: QuietProject[]
-  essays?: QuietEssay[]
   socials?: QuietLink[]
   /** IANA zone for the footer clock. */
   timeZone?: string
@@ -76,56 +65,8 @@ export interface QuietPortfolioTemplateProps {
 // Sample content removed: every value comes in through props (see src/App.tsx).
 const DEFAULT_PREVIOUS: QuietRole[] = []
 const DEFAULT_PROJECTS: QuietProject[] = []
-const DEFAULT_ESSAYS: QuietEssay[] = []
 const DEFAULT_SOCIALS: QuietLink[] = []
 // #endregion content
-
-// #region text
-type Block = { kind: "h" | "quote" | "li" | "p"; text: string }
-
-function parseBlock(line: string): Block {
-  const t = line.trim()
-  if (t.startsWith("## ")) return { kind: "h", text: t.slice(3).trim() }
-  if (t.startsWith("> ")) return { kind: "quote", text: t.slice(2).trim() }
-  if (t.startsWith("- ")) return { kind: "li", text: t.slice(2).trim() }
-  return { kind: "p", text: t }
-}
-
-// Consecutive list items become one list; everything else stays one block.
-function groupBlocks(lines: string[]): (Block | { kind: "list"; items: string[] })[] {
-  const out: (Block | { kind: "list"; items: string[] })[] = []
-  for (const line of lines) {
-    const b = parseBlock(line)
-    if (!b.text) continue
-    const last = out[out.length - 1]
-    if (b.kind === "li") {
-      if (last && last.kind === "list") last.items.push(b.text)
-      else out.push({ kind: "list", items: [b.text] })
-    } else out.push(b)
-  }
-  return out
-}
-
-function readingMinutes(body: string[]): number {
-  const words = body.join(" ").split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
-}
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-
-// Parsed by hand: `new Date("2026-08-14")` is UTC midnight and prints as the
-// 13th anywhere west of Greenwich.
-function formatDate(iso: string, withYear: boolean): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso)
-  if (!m) return iso
-  const md = MONTHS[Number(m[2]) - 1] + " " + Number(m[3])
-  return withYear ? md + ", " + m[1] : md
-}
-
-function yearOf(iso: string): string {
-  return iso.slice(0, 4)
-}
-// #endregion text
 
 // #region search
 // Subsequence match: every query character in order, rewarding runs and word
@@ -206,7 +147,6 @@ const QPT_CSS = `
 .qpt-sun-moon{transition:cx .45s cubic-bezier(.3,1.4,.5,1),cy .45s cubic-bezier(.3,1.4,.5,1)}
 .qpt-sun-rays{transform-origin:12px 12px;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .qpt-root[data-theme="dark"] .qpt-sun-rays{transform:scale(.4) rotate(45deg);opacity:0}
-.qpt-progress{position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:var(--qpt-accent);transform-origin:left;transform:scaleX(0);opacity:.9}
 
 .qpt-intro{display:flex;align-items:flex-start;gap:24px;margin-bottom:44px}
 .qpt-avatar{position:relative;width:56px;height:56px;flex:none;border-radius:999px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
@@ -287,37 +227,6 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-preview-cap{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;color:var(--qpt-muted)}
 .qpt-preview-cap b{color:var(--qpt-fg);font-weight:500}
 
-.qpt-essays{margin:0;padding:0;list-style:none}
-.qpt-year{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--qpt-line)}
-.qpt-year:first-child{border-top:0}
-.qpt-year-label{padding-top:14px;font-size:13px;color:var(--qpt-faint);font-variant-numeric:tabular-nums}
-.qpt-essay{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 10px;margin:0 -10px;border-radius:8px;transition:background-color .2s}
-.qpt-essay:hover{background:var(--qpt-card)}
-.qpt-essay-title{font-size:17px;color:var(--qpt-fg);line-height:1.4}
-.qpt-essay-sum{display:block;margin-top:3px;font-size:14px;color:var(--qpt-muted);line-height:1.5}
-.qpt-essay-date{flex:none;font-size:13px;color:var(--qpt-faint);font-variant-numeric:tabular-nums}
-.qpt-lede{margin:-4px 0 36px;font-size:17px;color:var(--qpt-muted);line-height:1.6}
-.qpt-h1{margin:0 0 8px;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
-
-.qpt-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:28px;font-size:14px;color:var(--qpt-muted);transition:color .2s}
-.qpt-back:hover{color:var(--qpt-fg)}
-.qpt-back svg{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.qpt-back:hover svg{transform:translateX(-3px)}
-.qpt-meta{margin:0 0 36px;font-size:14px;color:var(--qpt-muted);font-variant-numeric:tabular-nums}
-.qpt-prose{font-size:17px;line-height:1.75;color:var(--qpt-soft)}
-.qpt-prose p{margin:0 0 20px;text-wrap:pretty}
-.qpt-prose h2{margin:36px 0 12px;font-size:19px;line-height:1.35;font-weight:600;color:var(--qpt-fg);letter-spacing:-.01em}
-.qpt-prose blockquote{margin:28px 0;padding:2px 0 2px 20px;border-left:2px solid var(--qpt-accent);font-size:19px;line-height:1.55;color:var(--qpt-fg)}
-.qpt-prose ul{margin:0 0 20px;padding-left:20px;list-style:disc}
-.qpt-prose li{margin:6px 0;padding-left:4px}
-.qpt-prose li::marker{color:var(--qpt-faint)}
-.qpt-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--qpt-line)}
-.qpt-pager button{display:flex;flex-direction:column;justify-content:flex-start;padding:12px 14px;border-radius:8px;border:1px solid var(--qpt-line);transition:background-color .2s,border-color .2s}
-.qpt-pager button:hover{background:var(--qpt-card)}
-.qpt-pager small{display:block;font-size:12px;color:var(--qpt-faint);margin-bottom:2px}
-.qpt-pager span{font-size:14.5px;color:var(--qpt-fg);line-height:1.4}
-.qpt-pager .qpt-next{text-align:right;align-items:flex-end;grid-column:2}
-
 .qpt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:72px;padding-top:20px;border-top:1px solid var(--qpt-line);font-size:13px;color:var(--qpt-muted)}
 .qpt-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 .qpt-foot a{transition:color .2s}
@@ -369,10 +278,7 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-role-right{text-align:left;display:flex;gap:8px;align-items:baseline}
 .qpt-role-right .qpt-role-meta{margin:0}
 .qpt-about{padding:22px 18px}
-.qpt-year{grid-template-columns:1fr;gap:0}
-.qpt-year-label{padding-top:12px}
 .qpt-detail-art{display:none}
-.qpt-h1{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){
 .qpt-root *,.qpt-root *::before,.qpt-root *::after{animation:none !important;transition-duration:.01ms !important}
@@ -380,7 +286,6 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 }
 `
 
-type View = { name: "home" } | { name: "essays" } | { name: "essay"; slug: string }
 type Theme = "light" | "dark"
 
 export default function QuietPortfolioTemplate({
@@ -395,7 +300,6 @@ export default function QuietPortfolioTemplate({
   previousRoles = DEFAULT_PREVIOUS,
   about,
   projects = DEFAULT_PROJECTS,
-  essays = DEFAULT_ESSAYS,
   socials = DEFAULT_SOCIALS,
   timeZone = "UTC",
   accent = "#f2682a",
@@ -409,14 +313,11 @@ export default function QuietPortfolioTemplate({
   const person = fullName || name
 
   const [theme, setTheme] = React.useState<Theme>(defaultTheme === "dark" ? "dark" : "light")
-  const [view, setView] = React.useState<View>({ name: "home" })
   const [paletteOpen, setPaletteOpen] = React.useState(false)
   const [openProject, setOpenProject] = React.useState(null as number | null)
   const [rolesOpen, setRolesOpen] = React.useState(false)
   const [toast, setToast] = React.useState(null as { id: number; text: string } | null)
   const [mod, setMod] = React.useState("⌘")
-
-  const sortedEssays = React.useMemo(() => [...essays].sort((a, b) => (a.date < b.date ? 1 : -1)), [essays])
 
   // "system" follows the host: its .dark class first (shadcn), then the OS.
   React.useEffect(() => {
@@ -467,12 +368,10 @@ export default function QuietPortfolioTemplate({
     else fallback()
   }, [email, say])
 
-  // Changing page brings the top of the template back into view, without
-  // yanking a host page that has already scrolled past it.
-  const go = React.useCallback((next: View) => {
-    setView(next)
+  // "Home" brings the top of the page back into view.
+  const goHome = React.useCallback(() => {
     const el = rootRef.current
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" })
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "smooth" })
   }, [])
 
   React.useEffect(() => {
@@ -488,7 +387,6 @@ export default function QuietPortfolioTemplate({
 
   const revealProject = React.useCallback(
     (i: number) => {
-      go({ name: "home" })
       setOpenProject(i)
       requestAnimationFrame(() => {
         rootRef.current
@@ -496,26 +394,14 @@ export default function QuietPortfolioTemplate({
           ?.scrollIntoView({ block: "center", behavior: "smooth" })
       })
     },
-    [go],
+    [],
   )
 
   type Cmd = Command & { icon: React.ReactNode; run: () => void }
   const commands = React.useMemo<Cmd[]>(() => {
     const list: Cmd[] = [
-      { id: "home", group: "Pages", label: "Home", icon: <HomeIcon />, run: () => go({ name: "home" }) },
+      { id: "home", group: "Pages", label: "Home", icon: <HomeIcon />, run: goHome },
     ]
-    if (essays.length)
-      list.push({ id: "essays", group: "Pages", label: "Essays", hint: essays.length + " posts", icon: <DocIcon />, run: () => go({ name: "essays" }) })
-    for (const e of sortedEssays)
-      list.push({
-        id: "essay:" + e.slug,
-        group: "Essays",
-        label: e.title,
-        hint: formatDate(e.date, true),
-        keywords: e.summary,
-        icon: <DocIcon />,
-        run: () => go({ name: "essay", slug: e.slug }),
-      })
     projects.forEach((p, i) =>
       list.push({
         id: "project:" + i,
@@ -537,10 +423,7 @@ export default function QuietPortfolioTemplate({
     for (const s of socials)
       list.push({ id: "link:" + s.href, group: "Elsewhere", label: s.label, hint: s.href.replace(/^https?:\/\/(www\.)?/, ""), icon: <OutIcon />, run: () => { window.open(s.href, "_blank", "noopener,noreferrer") } })
     return list
-  }, [essays.length, sortedEssays, projects, theme, email, socials, go, revealProject, toggleTheme, copyEmail, uid])
-
-  const activeEssay = view.name === "essay" ? sortedEssays.find((e) => e.slug === view.slug) : undefined
-  const tab = view.name === "home" ? "home" : "essays"
+  }, [projects, theme, email, socials, goHome, revealProject, toggleTheme, copyEmail, uid])
 
   let i = 0 // entrance stagger
   const rise = (cls = "") => ({ className: (cls ? cls + " " : "") + "qpt-rise", style: { "--i": i++ } as React.CSSProperties })
@@ -554,21 +437,9 @@ export default function QuietPortfolioTemplate({
     >
       <style>{QPT_CSS}</style>
 
-      <Nav
-        tab={tab}
-        essayCount={essays.length}
-        onTab={(t) => go({ name: t })}
-        onPalette={() => setPaletteOpen(true)}
-        onTheme={toggleTheme}
-        theme={theme}
-        mod={mod}
-        uid={uid}
-        reading={!!activeEssay}
-        rootRef={rootRef}
-      />
+      <Nav onHome={goHome} onPalette={() => setPaletteOpen(true)} onTheme={toggleTheme} theme={theme} mod={mod} uid={uid} />
 
-      <main className="qpt-page" key={view.name === "essay" ? "essay:" + view.slug : view.name}>
-        {view.name === "home" && (
+      <main className="qpt-page">
           <>
             <section {...rise("qpt-intro")}>
               <div className="qpt-avatar">
@@ -643,50 +514,6 @@ export default function QuietPortfolioTemplate({
               </section>
             ) : null}
           </>
-        )}
-
-        {view.name === "essays" && (
-          <>
-            <h1 {...rise("qpt-h1")}>Essays</h1>
-            <p {...rise("qpt-lede")}>
-              {sortedEssays.length} so far.
-            </p>
-            <ul {...rise("qpt-essays")}>
-              {groupByYear(sortedEssays).map(([year, list]) => (
-                <li key={year} className="qpt-year">
-                  <span className="qpt-year-label">{year}</span>
-                  <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                    {list.map((e) => (
-                      <li key={e.slug}>
-                        <button type="button" className="qpt-essay" onClick={() => go({ name: "essay", slug: e.slug })}>
-                          <span>
-                            <span className="qpt-essay-title">{e.title}</span>
-                            {e.summary ? <span className="qpt-essay-sum">{e.summary}</span> : null}
-                          </span>
-                          <span className="qpt-essay-date">{formatDate(e.date, false)}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {view.name === "essay" && (
-          activeEssay ? (
-            <EssayReader
-              essay={activeEssay}
-              essays={sortedEssays}
-              onBack={() => go({ name: "essays" })}
-              onOpen={(slug) => go({ name: "essay", slug })}
-              rise={rise}
-            />
-          ) : (
-            <p className="qpt-lede">That essay has moved.</p>
-          )
-        )}
 
         <footer className="qpt-foot">
           <span>
@@ -723,113 +550,49 @@ export default function QuietPortfolioTemplate({
   )
 }
 
-function groupByYear(essays: QuietEssay[]): [string, QuietEssay[]][] {
-  const map = new Map<string, QuietEssay[]>()
-  for (const e of essays) {
-    const y = yearOf(e.date)
-    if (!map.has(y)) map.set(y, [])
-    map.get(y)!.push(e)
-  }
-  return [...map.entries()]
-}
-
 /* ------------------------------------------------------------------ nav */
 
 function Nav({
-  tab,
-  essayCount,
-  onTab,
+  onHome,
   onPalette,
   onTheme,
   theme,
   mod,
   uid,
-  reading,
-  rootRef,
 }: {
-  tab: "home" | "essays"
-  essayCount: number
-  onTab: (t: "home" | "essays") => void
+  onHome: () => void
   onPalette: () => void
   onTheme: () => void
   theme: Theme
   mod: string
   uid: string
-  reading: boolean
-  rootRef: React.RefObject<HTMLDivElement | null>
 }) {
   const navRef = React.useRef(null as HTMLElement | null)
   const pillRef = React.useRef(null as HTMLSpanElement | null)
-  const barRef = React.useRef(null as HTMLSpanElement | null)
-  const placed = React.useRef(false)
 
-  // The active tab's pill slides between tabs rather than jumping.
+  // Keep the pill sized to the Home tab (it can reflow with fonts or width).
   React.useLayoutEffect(() => {
     const place = () => {
       const nav = navRef.current
       const pill = pillRef.current
       const btn = nav?.querySelector<HTMLElement>('[aria-current="page"]')
       if (!nav || !pill || !btn) return
-      // no slide on first paint, only between tabs
-      if (!placed.current) pill.style.transition = "none"
       pill.style.width = btn.offsetWidth + "px"
       pill.style.transform = "translateX(" + btn.offsetLeft + "px)"
-      if (!placed.current) {
-        void pill.offsetWidth
-        pill.style.transition = ""
-        placed.current = true
-      }
     }
     place()
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null
     if (navRef.current) ro?.observe(navRef.current)
     return () => ro?.disconnect()
-  }, [tab, essayCount])
-
-  // Reading progress: how far through the article the viewport has travelled.
-  React.useEffect(() => {
-    const bar = barRef.current
-    if (!bar) return
-    if (!reading) {
-      bar.style.transform = "scaleX(0)"
-      return
-    }
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const article = rootRef.current?.querySelector("article")
-      if (!article) return
-      const r = article.getBoundingClientRect()
-      const total = r.height - innerHeight * 0.6
-      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1
-      bar.style.transform = "scaleX(" + p.toFixed(4) + ")"
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    addEventListener("scroll", onScroll, { passive: true })
-    addEventListener("resize", onScroll)
-    return () => {
-      removeEventListener("scroll", onScroll)
-      removeEventListener("resize", onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [reading, rootRef])
+  }, [])
 
   return (
     <div className="qpt-navwrap">
       <nav ref={navRef} className="qpt-nav" aria-label="Main">
         <span ref={pillRef} className="qpt-pill" aria-hidden="true" />
-        <button type="button" className="qpt-tab" aria-current={tab === "home" ? "page" : undefined} onClick={() => onTab("home")}>
+        <button type="button" className="qpt-tab" aria-current="page" onClick={onHome}>
           Home
         </button>
-        {essayCount ? (
-          <button type="button" className="qpt-tab" aria-current={tab === "essays" ? "page" : undefined} onClick={() => onTab("essays")}>
-            Essays
-            <span className="qpt-count">{essayCount}</span>
-          </button>
-        ) : null}
         <span className="qpt-sep" aria-hidden="true" />
         <button type="button" className="qpt-cmdk" onClick={onPalette} aria-label="Search and commands" aria-keyshortcuts="Meta+K Control+K">
           <kbd className="qpt-kbd">{mod === "⌘" ? "⌘K" : "Ctrl K"}</kbd>
@@ -844,7 +607,6 @@ function Nav({
         >
           <SunMoon theme={theme} size={18} id={uid + "n"} />
         </button>
-        <span ref={barRef} className="qpt-progress" aria-hidden="true" />
       </nav>
     </div>
   )
@@ -1060,72 +822,6 @@ function ProjectList({
   )
 }
 
-/* --------------------------------------------------------------- essays */
-
-function EssayReader({
-  essay,
-  essays,
-  onBack,
-  onOpen,
-  rise,
-}: {
-  essay: QuietEssay
-  essays: QuietEssay[]
-  onBack: () => void
-  onOpen: (slug: string) => void
-  rise: (cls?: string) => { className: string; style: React.CSSProperties }
-}) {
-  const at = essays.findIndex((e) => e.slug === essay.slug)
-  const newer = at > 0 ? essays[at - 1] : null
-  const older = at < essays.length - 1 ? essays[at + 1] : null
-  return (
-    <article>
-      <button type="button" onClick={onBack} {...rise("qpt-back")}>
-        <ArrowIcon flip /> Essays
-      </button>
-      <h1 {...rise("qpt-h1")}>
-        {essay.title}
-      </h1>
-      <p {...rise("qpt-meta")}>
-        <time dateTime={essay.date}>{formatDate(essay.date, true)}</time> · {readingMinutes(essay.body)} min read
-      </p>
-      <div {...rise("qpt-prose")}>
-        {groupBlocks(essay.body).map((b, k) =>
-          b.kind === "list" ? (
-            <ul key={k}>
-              {b.items.map((t, j) => (
-                <li key={j}>{t}</li>
-              ))}
-            </ul>
-          ) : b.kind === "h" ? (
-            <h2 key={k}>{b.text}</h2>
-          ) : b.kind === "quote" ? (
-            <blockquote key={k}>{b.text}</blockquote>
-          ) : (
-            <p key={k}>{b.text}</p>
-          ),
-        )}
-      </div>
-      {newer || older ? (
-        <nav className="qpt-pager" aria-label="More essays">
-          {older ? (
-            <button type="button" onClick={() => onOpen(older.slug)}>
-              <small>← Older</small>
-              <span>{older.title}</span>
-            </button>
-          ) : null}
-          {newer ? (
-            <button type="button" className="qpt-next" onClick={() => onOpen(newer.slug)}>
-              <small>Newer →</small>
-              <span>{newer.title}</span>
-            </button>
-          ) : null}
-        </nav>
-      ) : null}
-    </article>
-  )
-}
-
 /* -------------------------------------------------------------- palette */
 
 function Palette({
@@ -1191,7 +887,7 @@ function Palette({
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search essays, work, actions…"
+            placeholder="Search work, actions, links…"
             role="combobox"
             aria-expanded="true"
             aria-controls={uid + "-list"}
@@ -1448,14 +1144,6 @@ function HomeIcon() {
   return (
     <svg {...ico}>
       <path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" />
-    </svg>
-  )
-}
-function DocIcon() {
-  return (
-    <svg {...ico}>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5M9 13h6M9 17h4" />
     </svg>
   )
 }

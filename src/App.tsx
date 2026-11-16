@@ -37,6 +37,7 @@ const projects: QuietProject[] = [
       "Compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier drops filler, which cuts prompts by 68% while keeping 99% accuracy on LongBench V2. Built with two teammates at NexHacks at Carnegie Mellon, where it placed 3rd in The Token Company sponsor track.",
     year: "2026",
     tags: ["PyTorch", "BERT", "LLMs"],
+    href: "https://devpost.com/software/distill-fnk4as",
     hue: 205,
   },
   {
@@ -63,23 +64,6 @@ const projects: QuietProject[] = [
     year: "2025",
     tags: ["LangGraph", "FastAPI", "AWS"],
     hue: 30,
-  },
-  {
-    name: "Claude Translator",
-    description:
-      "Upload text or a PDF in any language and get back a bilingual PDF with the original and the English translation side by side.",
-    year: "2025",
-    tags: ["Next.js", "TypeScript"],
-    href: "https://github.com/rsanghvi21/TranslationApp",
-    hue: 25,
-  },
-  {
-    name: "GradeFlow",
-    description: "Grades student assignments against an uploaded rubric and writes feedback for each criterion.",
-    year: "2025",
-    tags: ["React", "OpenAI"],
-    href: "https://github.com/rsanghvi21/GradeFlow.ai",
-    hue: 260,
   },
   {
     name: "Autonomous robot",
@@ -150,7 +134,6 @@ export default function App() {
       previousRoles={previousRoles}
       about={about}
       projects={projects}
-      essays={[]}
       socials={[
         { label: "GitHub", href: "https://github.com/rsanghvi21" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/rahul-sanghvi-" },
