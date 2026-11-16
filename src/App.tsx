@@ -43,7 +43,7 @@ const projects: QuietProject[] = [
   {
     name: "Donor impact platform",
     description:
-      "I co-built this with a team of four in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
+      "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
     year: "2026",
     tags: ["React", "Supabase", "RAG"],
     hue: 170,
