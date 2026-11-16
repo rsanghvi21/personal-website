@@ -43,9 +43,9 @@ const projects: QuietProject[] = [
   {
     name: "Donor impact platform",
     description:
-      "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
+      "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. Donors get a portal with their giving history and the impact it supported, and staff get a financial dashboard. Staff can also generate SMS outreach with Gemini, grounded in the foundation's approved stories through pgvector search. Every draft cites its sources and needs staff approval before it is sent, and donors can reply STOP to opt out.",
     year: "2026",
-    tags: ["React", "Supabase", "RAG"],
+    tags: ["React", "TypeScript", "Supabase", "Gemini", "pgvector"],
     hue: 170,
   },
   {
