@@ -33,6 +33,8 @@ export type QuietProject = {
 
 export type QuietLink = { label: string; href: string }
 
+export type QuietSkillGroup = { label: string; items: string[] }
+
 export interface QuietPortfolioTemplateProps {
   /** First name, bold in the intro. */
   name?: string
@@ -49,6 +51,8 @@ export interface QuietPortfolioTemplateProps {
   previousRoles?: QuietRole[]
   about?: React.ReactNode
   projects?: QuietProject[]
+  /** Grouped skills, shown after Recent work. Empty hides the section. */
+  skills?: QuietSkillGroup[]
   socials?: QuietLink[]
   /** IANA zone for the footer clock. */
   timeZone?: string
@@ -201,6 +205,13 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-about{padding:30px 24px 30px 25px;font-size:17px;line-height:1.72;color:var(--qpt-fg);text-wrap:pretty}
 .qpt-about p{margin:0}
 .qpt-about p+p{margin-top:12px}
+.qpt-skills{margin:0}
+.qpt-skill-row{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--qpt-line)}
+.qpt-skill-row:first-child{border-top:0;padding-top:2px}
+.qpt-skill-row dt{padding-top:3px;font-size:14px;color:var(--qpt-muted)}
+.qpt-skill-row dd{margin:0}
+.qpt-skill-row ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.qpt-skill-row li{padding:3px 9px;border-radius:6px;background:var(--qpt-chip);color:var(--qpt-soft);font-size:13.5px;line-height:1.5;transition:background-color .35s,color .35s}
 
 .qpt-work{margin:0;padding:0;list-style:none}
 .qpt-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;font-size:17px;color:var(--qpt-fg)}
@@ -278,6 +289,7 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-role-right{text-align:left;display:flex;gap:8px;align-items:baseline}
 .qpt-role-right .qpt-role-meta{margin:0}
 .qpt-about{padding:22px 18px}
+.qpt-skill-row{grid-template-columns:1fr;gap:8px}
 .qpt-detail-art{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -300,6 +312,7 @@ export default function QuietPortfolioTemplate({
   previousRoles = DEFAULT_PREVIOUS,
   about,
   projects = DEFAULT_PROJECTS,
+  skills = [],
   socials = DEFAULT_SOCIALS,
   timeZone = "UTC",
   accent = "#f2682a",
@@ -511,6 +524,26 @@ export default function QuietPortfolioTemplate({
               <section {...rise("qpt-section")}>
                 <h2 className="qpt-label">Recent work</h2>
                 <ProjectList projects={projects} open={openProject} onOpen={setOpenProject} uid={uid} />
+              </section>
+            ) : null}
+
+            {skills.length ? (
+              <section {...rise("qpt-section")}>
+                <h2 className="qpt-label">Skills</h2>
+                <dl className="qpt-skills">
+                  {skills.map((g) => (
+                    <div key={g.label} className="qpt-skill-row">
+                      <dt>{g.label}</dt>
+                      <dd>
+                        <ul>
+                          {g.items.map((s) => (
+                            <li key={s}>{s}</li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </section>
             ) : null}
           </>

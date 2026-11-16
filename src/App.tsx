@@ -1,4 +1,4 @@
-import QuietPortfolio, { type QuietProject, type QuietRole } from "./components/quiet-portfolio"
+import QuietPortfolio, { type QuietProject, type QuietRole, type QuietSkillGroup } from "./components/quiet-portfolio"
 
 // All site content lives here. Edit, push to main, and the site redeploys.
 
@@ -76,6 +76,43 @@ const projects: QuietProject[] = [
   },
 ]
 
+const skills: QuietSkillGroup[] = [
+  {
+    label: "Languages",
+    items: ["Python", "Java", "C/C++", "TypeScript", "JavaScript", "SQL (PostgreSQL)"],
+  },
+  {
+    label: "AI / ML & LLMs",
+    items: [
+      "Multi-Agent Systems (LangChain, LangGraph)",
+      "TensorFlow",
+      "PyTorch",
+      "LLM Integration (Anthropic Claude, OpenAI GPT-4o, Google Gemini)",
+      "Fine-Tuning (BERT)",
+      "Prompt Engineering",
+    ],
+  },
+  {
+    label: "Backend & Web",
+    items: ["React.js", "Vue.js", "Node.js", "FastAPI", "REST APIs", "Microservices"],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: [
+      "AWS Certified Cloud Practitioner",
+      "EC2",
+      "S3",
+      "ECS",
+      "DynamoDB",
+      "Lambda",
+      "CloudFront",
+      "Terraform IaC",
+      "Docker",
+      "CI/CD (GitHub Actions)",
+    ],
+  },
+]
+
 const about = (
   <>
     <p>
@@ -144,6 +181,7 @@ export default function App() {
       previousRoles={previousRoles}
       about={about}
       projects={projects}
+      skills={skills}
       socials={[
         { label: "GitHub", href: "https://github.com/rsanghvi21" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/rahul-sanghvi-" },
