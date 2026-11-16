@@ -150,11 +150,13 @@ const highlights: QuietHighlight[] = [
     title: "JPMorganChase Code for Good",
     detail: "24-hour build for the Sturge-Weber Foundation",
     date: "Nov 2026",
+    href: "https://www.jpmorganchase.com/careers/explore-opportunities/programs/tfsg-hackathons",
   },
   {
     title: "AWS Certified Cloud Practitioner",
     detail: "Amazon Web Services",
     date: "Sep 2026",
+    href: "https://cp.certmetrics.com/amazon/en/public/verify/credential/eff296120a524ab497caa85588d90c0d",
   },
   {
     title: "Dean's List",
