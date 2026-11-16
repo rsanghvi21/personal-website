@@ -1,4 +1,5 @@
 import QuietPortfolio, {
+  type QuietBook,
   type QuietHighlight,
   type QuietProject,
   type QuietRole,
@@ -177,6 +178,9 @@ const education: QuietRole[] = [
   },
 ]
 
+// Reading tab. status: "read" or "want". The tab stays hidden while this list is empty.
+const books: QuietBook[] = []
+
 const about = (
   <>
     <p>
@@ -218,6 +222,7 @@ export default function App() {
       skills={skills}
       highlights={highlights}
       education={education}
+      books={books}
       socials={[
         { label: "GitHub", href: "https://github.com/rsanghvi21" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/rahul-sanghvi-" },

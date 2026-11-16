@@ -39,6 +39,8 @@ export type QuietSkillGroup = { label: string; items: string[] }
 
 export type QuietHighlight = { title: string; detail?: string; date?: string; href?: string }
 
+export type QuietBook = { title: string; author?: string; status: "read" | "want" }
+
 export interface QuietPortfolioTemplateProps {
   /** First name, bold in the intro. */
   name?: string
@@ -63,6 +65,8 @@ export interface QuietPortfolioTemplateProps {
   highlights?: QuietHighlight[]
   /** Schools, rendered like roles (title = degree, company = school). Empty hides the section. */
   education?: QuietRole[]
+  /** Books for the Reading tab. Empty hides the tab. */
+  books?: QuietBook[]
   socials?: QuietLink[]
   /** IANA zone for the footer clock. */
   timeZone?: string
@@ -176,6 +180,14 @@ const QPT_CSS = `
 .qpt-pop-links a:hover{color:var(--qpt-fg)}
 
 .qpt-section{margin-bottom:44px}
+.qpt-h1{margin:0 0 32px;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.qpt-label .qpt-count{order:1;letter-spacing:0}
+.qpt-label::after{order:2}
+.qpt-books{margin:0;padding:0;list-style:none}
+.qpt-books li{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:11px 0;border-top:1px solid var(--qpt-line)}
+.qpt-books li:first-child{border-top:0;padding-top:2px}
+.qpt-book-title{font-size:16.5px;color:var(--qpt-fg);line-height:1.4}
+.qpt-book-author{flex:none;font-size:14px;color:var(--qpt-muted);text-align:right}
 .qpt-label{display:flex;align-items:center;gap:16px;margin:0 0 18px;font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--qpt-muted)}
 .qpt-label::after{content:"";flex:1;height:1px;background:var(--qpt-line)}
 .qpt-card{border:1px solid var(--qpt-line);border-radius:6px;background:var(--qpt-card);transition:background-color .35s,border-color .35s}
@@ -293,6 +305,9 @@ a.qpt-hl-title:hover{text-decoration-color:currentColor}
 .qpt-role{flex-direction:column;gap:6px}
 .qpt-role-right{text-align:left;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
 .qpt-highlights li{flex-direction:column;gap:2px}
+.qpt-books li{flex-direction:column;gap:2px}
+.qpt-book-author{text-align:left}
+.qpt-h1{font-size:26px}
 .qpt-role-sum{margin-top:4px}
 .qpt-role-right .qpt-role-meta{margin:0}
 .qpt-about{padding:22px 18px}
@@ -305,6 +320,7 @@ a.qpt-hl-title:hover{text-decoration-color:currentColor}
 `
 
 type Theme = "light" | "dark"
+type View = "home" | "reading"
 
 export default function QuietPortfolioTemplate({
   name = "",
@@ -321,6 +337,7 @@ export default function QuietPortfolioTemplate({
   skills = [],
   highlights = [],
   education = [],
+  books = [],
   socials = DEFAULT_SOCIALS,
   timeZone = "UTC",
   accent = "#f2682a",
@@ -335,6 +352,7 @@ export default function QuietPortfolioTemplate({
 
   const [theme, setTheme] = React.useState<Theme>(defaultTheme === "dark" ? "dark" : "light")
   const [paletteOpen, setPaletteOpen] = React.useState(false)
+  const [view, setView] = React.useState<View>("home")
   const [openProject, setOpenProject] = React.useState(null as number | null)
   const [toast, setToast] = React.useState(null as { id: number; text: string } | null)
   const [mod, setMod] = React.useState("⌘")
@@ -388,11 +406,15 @@ export default function QuietPortfolioTemplate({
     else fallback()
   }, [email, say])
 
-  // "Home" brings the top of the page back into view.
-  const goHome = React.useCallback(() => {
-    const el = rootRef.current
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "smooth" })
+  // Switching pages (or pressing Home again) brings the top of the page back into view.
+  const go = React.useCallback((next: View) => {
+    setView((cur) => {
+      const el = rootRef.current
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: cur === next ? "smooth" : "auto" })
+      return next
+    })
   }, [])
+  const goHome = React.useCallback(() => go("home"), [go])
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -407,6 +429,7 @@ export default function QuietPortfolioTemplate({
 
   const revealProject = React.useCallback(
     (i: number) => {
+      setView("home")
       setOpenProject(i)
       requestAnimationFrame(() => {
         rootRef.current
@@ -422,6 +445,8 @@ export default function QuietPortfolioTemplate({
     const list: Cmd[] = [
       { id: "home", group: "Pages", label: "Home", icon: <HomeIcon />, run: goHome },
     ]
+    if (books.length)
+      list.push({ id: "reading", group: "Pages", label: "Reading", hint: books.length + " books", keywords: books.map((b) => b.title + " " + (b.author ?? "")).join(" "), icon: <BookIcon />, run: () => go("reading") })
     projects.forEach((p, i) =>
       list.push({
         id: "project:" + i,
@@ -443,7 +468,7 @@ export default function QuietPortfolioTemplate({
     for (const s of socials)
       list.push({ id: "link:" + s.href, group: "Elsewhere", label: s.label, hint: s.href.replace(/^https?:\/\/(www\.)?/, ""), icon: <OutIcon />, run: () => { window.open(s.href, "_blank", "noopener,noreferrer") } })
     return list
-  }, [projects, theme, email, socials, goHome, revealProject, toggleTheme, copyEmail, uid])
+  }, [projects, books, theme, email, socials, go, goHome, revealProject, toggleTheme, copyEmail, uid])
 
   let i = 0 // entrance stagger
   const rise = (cls = "") => ({ className: (cls ? cls + " " : "") + "qpt-rise", style: { "--i": i++ } as React.CSSProperties })
@@ -457,9 +482,19 @@ export default function QuietPortfolioTemplate({
     >
       <style>{QPT_CSS}</style>
 
-      <Nav onHome={goHome} onPalette={() => setPaletteOpen(true)} onTheme={toggleTheme} theme={theme} mod={mod} uid={uid} />
+      <Nav
+        tab={view}
+        onTab={go}
+        readingCount={books.length}
+        onPalette={() => setPaletteOpen(true)}
+        onTheme={toggleTheme}
+        theme={theme}
+        mod={mod}
+        uid={uid}
+      />
 
-      <main className="qpt-page">
+      <main className="qpt-page" key={view}>
+          {view === "home" || !books.length ? (
           <>
             <section {...rise("qpt-intro")}>
               <div className="qpt-avatar">
@@ -580,6 +615,9 @@ export default function QuietPortfolioTemplate({
               </section>
             ) : null}
           </>
+          ) : (
+            <ReadingPage books={books} rise={rise} />
+          )}
 
         <footer className="qpt-foot">
           <span>
@@ -619,14 +657,18 @@ export default function QuietPortfolioTemplate({
 /* ------------------------------------------------------------------ nav */
 
 function Nav({
-  onHome,
+  tab,
+  onTab,
+  readingCount,
   onPalette,
   onTheme,
   theme,
   mod,
   uid,
 }: {
-  onHome: () => void
+  tab: View
+  onTab: (t: View) => void
+  readingCount: number
   onPalette: () => void
   onTheme: () => void
   theme: Theme
@@ -635,30 +677,44 @@ function Nav({
 }) {
   const navRef = React.useRef(null as HTMLElement | null)
   const pillRef = React.useRef(null as HTMLSpanElement | null)
+  const placed = React.useRef(false)
 
-  // Keep the pill sized to the Home tab (it can reflow with fonts or width).
+  // The active tab's pill slides between tabs rather than jumping.
   React.useLayoutEffect(() => {
     const place = () => {
       const nav = navRef.current
       const pill = pillRef.current
       const btn = nav?.querySelector<HTMLElement>('[aria-current="page"]')
       if (!nav || !pill || !btn) return
+      // no slide on first paint, only between tabs
+      if (!placed.current) pill.style.transition = "none"
       pill.style.width = btn.offsetWidth + "px"
       pill.style.transform = "translateX(" + btn.offsetLeft + "px)"
+      if (!placed.current) {
+        void pill.offsetWidth
+        pill.style.transition = ""
+        placed.current = true
+      }
     }
     place()
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null
     if (navRef.current) ro?.observe(navRef.current)
     return () => ro?.disconnect()
-  }, [])
+  }, [tab, readingCount])
 
   return (
     <div className="qpt-navwrap">
       <nav ref={navRef} className="qpt-nav" aria-label="Main">
         <span ref={pillRef} className="qpt-pill" aria-hidden="true" />
-        <button type="button" className="qpt-tab" aria-current="page" onClick={onHome}>
+        <button type="button" className="qpt-tab" aria-current={tab === "home" ? "page" : undefined} onClick={() => onTab("home")}>
           Home
         </button>
+        {readingCount ? (
+          <button type="button" className="qpt-tab" aria-current={tab === "reading" ? "page" : undefined} onClick={() => onTab("reading")}>
+            Reading
+            <span className="qpt-count">{readingCount}</span>
+          </button>
+        ) : null}
         <span className="qpt-sep" aria-hidden="true" />
         <button type="button" className="qpt-cmdk" onClick={onPalette} aria-label="Search and commands" aria-keyshortcuts="Meta+K Control+K">
           <kbd className="qpt-kbd">{mod === "⌘" ? "⌘K" : "Ctrl K"}</kbd>
@@ -849,6 +905,44 @@ function ProjectList({
         )
       })}
     </ul>
+  )
+}
+
+/* -------------------------------------------------------------- reading */
+
+function ReadingPage({
+  books,
+  rise,
+}: {
+  books: QuietBook[]
+  rise: (cls?: string) => { className: string; style: React.CSSProperties }
+}) {
+  const groups: [string, QuietBook[]][] = [
+    ["Read", books.filter((b) => b.status === "read")],
+    ["Want to read", books.filter((b) => b.status === "want")],
+  ]
+  return (
+    <>
+      <h1 {...rise("qpt-h1")}>Reading</h1>
+      {groups.map(([label, list]) =>
+        list.length ? (
+          <section key={label} {...rise("qpt-section")}>
+            <h2 className="qpt-label">
+              {label}
+              <span className="qpt-count">{list.length}</span>
+            </h2>
+            <ul className="qpt-books">
+              {list.map((b) => (
+                <li key={b.title + (b.author ?? "")}>
+                  <span className="qpt-book-title">{b.title}</span>
+                  {b.author ? <span className="qpt-book-author">{b.author}</span> : null}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null,
+      )}
+    </>
   )
 }
 
@@ -1103,6 +1197,14 @@ function FolderIcon() {
   return (
     <svg {...ico}>
       <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </svg>
+  )
+}
+function BookIcon() {
+  return (
+    <svg {...ico}>
+      <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" />
+      <path d="M4 21V5M19 19v2H6" />
     </svg>
   )
 }
