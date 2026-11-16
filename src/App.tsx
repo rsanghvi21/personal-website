@@ -205,11 +205,11 @@ export default function App() {
     <QuietPortfolio
       name="Rahul"
       fullName="Rahul Sanghvi"
-      tagline="I study computer science at Ohio State and work across full-stack development, infrastructure, and AI engineering."
+      tagline="I study computer science at THE Ohio State University and work across full-stack development, infrastructure, and AI engineering."
       location="Cleveland, OH"
       timeZone="America/New_York"
       email="rahulksanghvi21@gmail.com"
-      status="CSE at Ohio State, class of 2028"
+      status="CSE at tOSU, class of 2028"
       accent="#b4363f"
       defaultTheme="dark"
       avatar="/rahul.jpg"

@@ -476,7 +476,7 @@ export default function QuietPortfolioTemplate({
                 <h1 className="qpt-sr">{person}</h1>
                 <p>
                   <strong>Hey, I'm {name}.</strong> {tagline}
-                  {location ? " Based in " + location + "." : ""}{" "}
+                  {" "}
                   {email || socials.length ? <SayHello email={email} socials={socials} onCopy={copyEmail} /> : null}
                 </p>
                 {status ? <span className="qpt-status">{status}</span> : null}
