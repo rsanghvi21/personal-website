@@ -39,8 +39,7 @@ const previousRoles: QuietRole[] = [
     company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
-    summary:
-      "On the infrastructure team, built a PowerShell pipeline on Microsoft Intune and Windows Autopilot that automated device imaging, naming, and labeling, taking rollouts from 40 to 200 devices a month across 17 plant and corporate sites. Led the server monitoring migration to a new Zabbix instance with no loss in uptime, and wrote 6 ServiceNow SOPs for device rollout and lifecycle processes.",
+    summary: "Automated device rollouts with PowerShell, Intune, and Autopilot, scaling from 40 to 200 devices a month across 17 sites.",
   },
   {
     title: "VR Developer Intern",
