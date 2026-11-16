@@ -179,7 +179,26 @@ const education: QuietRole[] = [
 ]
 
 // Reading tab. status: "read" or "want". The tab stays hidden while this list is empty.
-const books: QuietBook[] = []
+const books: QuietBook[] = [
+  { title: "Death", author: "Sadhguru", status: "read" },
+  { title: "Karma", author: "Sadhguru", status: "read" },
+  { title: "Raja Yoga", author: "Swami Vivekananda", status: "read" },
+  { title: "Karma Yoga", author: "Swami Vivekananda", status: "read" },
+  { title: "Bhakti Yoga", author: "Swami Vivekananda", status: "read" },
+  { title: "Drg Drsya Viveka", status: "read" },
+  { title: "A Manual of Self Unfoldment", author: "Swami Chinmayananda", status: "read" },
+  { title: "Moments of Awakening: Vedantic Stories That Stir the Soul", author: "Swami Sarvapriyananda", status: "read" },
+  { title: "Conversations on Mind and Consciousness", author: "Swami Sarvapriyananda", status: "read" },
+  { title: "Conversations on Vedanta in Practice", author: "Swami Sarvapriyananda", status: "read" },
+  { title: "The Gospel of Sri Ramakrishna", author: "Mahendranath Gupta", status: "read" },
+  { title: "The Complete Works of Swami Vivekananda", author: "Swami Vivekananda", status: "read" },
+
+  { title: "Aparokshanubhuti", author: "Adi Shankaracharya", status: "want" },
+  { title: "Vedantasara", author: "Sadananda", status: "want" },
+  { title: "Panchadasi", author: "Vidyaranya", status: "want" },
+  { title: "Bhakti Schools of Vedanta", author: "Swami Tapasyananda", status: "want" },
+  { title: "American Veda", author: "Philip Goldberg", status: "want" },
+]
 
 const about = (
   <>
