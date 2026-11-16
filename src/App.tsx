@@ -34,7 +34,7 @@ const projects: QuietProject[] = [
   {
     name: "Distill",
     description:
-      "Distill compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier removes filler words, cutting prompts by 68% while keeping 99% accuracy on LongBench V2. I built it with two teammates at NexHacks at Carnegie Mellon, where it placed 3rd in The Token Company sponsor track.",
+      "Distill compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier removes filler words, cutting prompts by 68% while keeping 99% accuracy on LongBench V2. I co-built it with two teammates at NexHacks at Carnegie Mellon, where it placed 3rd in The Token Company sponsor track.",
     year: "2026",
     tags: ["PyTorch", "BERT", "LLMs"],
     href: "https://devpost.com/software/distill-fnk4as",
@@ -43,7 +43,7 @@ const projects: QuietProject[] = [
   {
     name: "Donor impact platform",
     description:
-      "My team of four built this in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
+      "I co-built this with a team of four in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. It shows donors where their money goes and drafts outreach messages from the foundation's approved stories, which staff review before anything is sent.",
     year: "2026",
     tags: ["React", "Supabase", "RAG"],
     hue: 170,
@@ -60,7 +60,7 @@ const projects: QuietProject[] = [
   {
     name: "LeadForge",
     description:
-      "LeadForge uses six AI agents to find sales leads, research them, write outreach, and book meetings. I built it at Hack OHI/O with LangGraph, FastAPI, and React.",
+      "LeadForge uses six AI agents to find sales leads, research them, write outreach, and book meetings. I co-built it at Hack OHI/O with LangGraph, FastAPI, and React.",
     year: "2025",
     tags: ["LangGraph", "FastAPI", "AWS"],
     hue: 30,
@@ -84,7 +84,7 @@ const about = (
     </p>
     <p>
       On the full-stack side, I help maintain the robotics store website, where 400+ first-year engineering students order their
-      parts. I add features that students and faculty request, using Vue, TypeScript, and Node. At hackathons, I've built React and
+      parts. I add features that students and faculty request, using Vue, TypeScript, and Node. At hackathons, I've co-built React and
       FastAPI apps backed by PostgreSQL and Supabase.
     </p>
     <p>
@@ -92,8 +92,8 @@ const about = (
       CloudWatch. At Smucker, I automated device rollouts across 17 sites. I'm also an AWS Certified Cloud Practitioner.
     </p>
     <p>
-      In AI engineering, I built Distill, which uses a fine-tuned BERT model to cut LLM prompts by 68%. I also built LeadForge, a
-      system of six LangGraph agents, and BuckeyeGrub, which plans meals with Gemini. At DXFactor, I connected Whisper and GPT to a
+      In AI engineering, I co-built Distill, which uses a fine-tuned BERT model to cut LLM prompts by 68%, and LeadForge, a system
+      of six LangGraph agents. I also built BuckeyeGrub, which plans meals with Gemini. At DXFactor, I connected Whisper and GPT to a
       voice chatbot inside a Quest 3 VR app.
     </p>
     <p>
