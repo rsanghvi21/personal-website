@@ -1,13 +1,29 @@
-import QuietPortfolio, { type QuietProject, type QuietRole, type QuietSkillGroup } from "./components/quiet-portfolio"
+import QuietPortfolio, {
+  type QuietHighlight,
+  type QuietProject,
+  type QuietRole,
+  type QuietSkillGroup,
+} from "./components/quiet-portfolio"
 
 // All site content lives here. Edit, push to main, and the site redeploys.
 
-const currentRole: QuietRole = {
-  title: "Teaching Assistant & Web Developer",
-  company: "Ohio State, Engineering Education",
-  period: "Aug 2025 – Present",
-  location: "Columbus, OH",
-}
+const currentRoles: QuietRole[] = [
+  {
+    title: "Teaching Assistant & Web Developer",
+    company: "Ohio State, Engineering Education",
+    period: "Aug 2025 – Present",
+    location: "Columbus, OH",
+    summary:
+      "Help maintain the robotics store website used by 400+ students and its AWS setup, and teach C/C++ and MATLAB labs to 115+ students.",
+  },
+  {
+    title: "Mentor",
+    company: "FIRST Robotics, STEMstangs",
+    period: "Apr 2024 – Present",
+    href: "https://stemstangs.com/",
+    summary: "Mentor students on the STEMstangs FIRST robotics team.",
+  },
+]
 
 const previousRoles: QuietRole[] = [
   {
@@ -15,24 +31,28 @@ const previousRoles: QuietRole[] = [
     company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
+    summary: "Automated Windows device rollouts across 17 sites.",
   },
   {
     title: "VR Developer Intern",
     company: "DXFactor",
     period: "Jun – Aug 2025",
     location: "Remote",
+    summary: "Built Unity VR apps for Meta Quest 3, including a Whisper and GPT voice chatbot.",
   },
   {
     title: "Electronics Assembler",
     company: "Darrah Electric Company",
     period: "Jun – Aug 2024",
     location: "Cleveland, OH",
+    summary: "Assembled electronic components.",
   },
 ]
 
 const projects: QuietProject[] = [
   {
     name: "Distill",
+    summary: "Cuts LLM prompts by 68% with a fine-tuned BERT model. 3rd place in a NexHacks sponsor track.",
     description:
       "Distill compresses LLM prompts before they reach the model. A fine-tuned BERT token classifier removes filler words, cutting prompts by 68% while keeping 99% accuracy on LongBench V2. I co-built it with two teammates at NexHacks at Carnegie Mellon, where it placed 3rd in The Token Company sponsor track.",
     year: "2026",
@@ -42,6 +62,7 @@ const projects: QuietProject[] = [
   },
   {
     name: "Donor impact platform",
+    summary: "Donor portal, staff dashboard, and source-grounded SMS outreach for a nonprofit.",
     description:
       "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. Donors get a portal with their giving history and the impact it supported, and staff get a financial dashboard. Staff can also generate SMS outreach with Gemini, grounded in the foundation's approved stories through pgvector search. Every draft cites its sources and needs staff approval before it is sent, and donors can reply STOP to opt out.",
     year: "2026",
@@ -50,6 +71,7 @@ const projects: QuietProject[] = [
   },
   {
     name: "BuckeyeGrub",
+    summary: "Plans Ohio State dining hall meals around your calorie and protein targets.",
     description:
       "BuckeyeGrub is a meal planner for Ohio State dining halls. It pulls the real menus and builds a day of meals that hits your calorie and protein targets.",
     year: "2026",
@@ -59,6 +81,7 @@ const projects: QuietProject[] = [
   },
   {
     name: "LeadForge",
+    summary: "Six AI agents that find, research, and contact sales leads.",
     description:
       "LeadForge uses six AI agents to find sales leads, research them, write outreach, and book meetings. I co-built it at Hack OHI/O with LangGraph, FastAPI, and React.",
     year: "2025",
@@ -67,6 +90,7 @@ const projects: QuietProject[] = [
   },
   {
     name: "Autonomous robot",
+    summary: "C++ robot that completes a course on its own.",
     description:
       "An autonomous robot for the First-Year Engineering program that completes a course on its own using sensors and encoders. I wrote the C++ code, helped with the CAD models, and did the soldering.",
     year: "2025",
@@ -84,12 +108,16 @@ const skills: QuietSkillGroup[] = [
   {
     label: "AI / ML & LLMs",
     items: [
-      "Multi-Agent Systems (LangChain, LangGraph)",
+      "Multi-agent systems",
+      "LangChain",
+      "LangGraph",
       "TensorFlow",
       "PyTorch",
-      "LLM Integration (Anthropic Claude, OpenAI GPT-4o, Google Gemini)",
-      "Fine-Tuning (BERT)",
-      "Prompt Engineering",
+      "Claude",
+      "GPT-4o",
+      "Gemini",
+      "Fine-tuning (BERT)",
+      "Prompt engineering",
     ],
   },
   {
@@ -98,45 +126,48 @@ const skills: QuietSkillGroup[] = [
   },
   {
     label: "Cloud & DevOps",
-    items: [
-      "AWS Certified Cloud Practitioner",
-      "EC2",
-      "S3",
-      "ECS",
-      "DynamoDB",
-      "Lambda",
-      "CloudFront",
-      "Terraform IaC",
-      "Docker",
-      "CI/CD (GitHub Actions)",
-    ],
+    items: ["AWS", "EC2", "S3", "ECS", "DynamoDB", "Lambda", "CloudFront", "Terraform", "Docker", "CI/CD (GitHub Actions)"],
+  },
+]
+
+const highlights: QuietHighlight[] = [
+  {
+    title: "3rd place, The Token Company sponsor track",
+    detail: "NexHacks at Carnegie Mellon, for Distill",
+    date: "Jan 2026",
+    href: "https://devpost.com/software/distill-fnk4as",
+  },
+  {
+    title: "AWS Certified Cloud Practitioner",
+    detail: "Amazon Web Services",
+    date: "Sep 2026",
+  },
+  {
+    title: "JPMorganChase Code for Good",
+    detail: "24-hour build for the Sturge-Weber Foundation",
+    date: "Nov 2026",
+  },
+]
+
+const education: QuietRole[] = [
+  {
+    title: "B.S. Computer Science and Engineering",
+    company: "The Ohio State University",
+    period: "Aug 2024 – May 2028",
+    location: "Columbus, OH",
+    summary:
+      "Specialization in AI, minor in business. GPA 3.7. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
   },
 ]
 
 const about = (
   <>
     <p>
-      I'm a computer science and engineering student at Ohio State, specializing in AI with a minor in business. My work spans
-      three areas: full-stack development, infrastructure, and AI engineering.
+      I'm a computer science and engineering student at Ohio State, specializing in AI with a minor in business. I work across
+      full-stack development, infrastructure, and AI engineering: I help run a web app that hundreds of students use, manage the
+      AWS setup behind it, and build AI tools at hackathons.
     </p>
-    <p>
-      On the full-stack side, I help maintain the robotics store website, where 400+ first-year engineering students order their
-      parts. I add features that students and faculty request, using Vue, TypeScript, and Node. At hackathons, I've co-built React and
-      FastAPI apps backed by PostgreSQL and Supabase.
-    </p>
-    <p>
-      For infrastructure, I help manage the store's AWS environment with Terraform and Docker, including ECS, RDS, Lambda, and
-      CloudWatch. At Smucker, I automated device rollouts across 17 sites. I'm also an AWS Certified Cloud Practitioner.
-    </p>
-    <p>
-      In AI engineering, I co-built Distill, which uses a fine-tuned BERT model to cut LLM prompts by 68%, and LeadForge, a system
-      of six LangGraph agents. I also built BuckeyeGrub, which plans meals with Gemini. At DXFactor, I connected Whisper and GPT to a
-      voice chatbot inside a Quest 3 VR app.
-    </p>
-    <p>
-      Outside of that, I teach C/C++ and MATLAB labs and mentor FIRST robotics teams. In my free time, I enjoy reading philosophy,
-      making pizza, and playing pickleball.
-    </p>
+    <p>In my free time, I enjoy reading philosophy, making pizza, and playing pickleball.</p>
   </>
 )
 
@@ -149,19 +180,21 @@ export default function App() {
     <QuietPortfolio
       name="Rahul"
       fullName="Rahul Sanghvi"
-      tagline="I study computer science at Ohio State and build AI tools, along with the infrastructure they run on."
-      location="Columbus, OH"
+      tagline="I study computer science at Ohio State and work across full-stack development, infrastructure, and AI engineering."
+      location="Cleveland, OH"
       timeZone="America/New_York"
       email="rahulksanghvi21@gmail.com"
       status="CSE at Ohio State, class of 2028"
       accent="#b4363f"
       defaultTheme="dark"
       avatar="/rahul.jpg"
-      currentRole={currentRole}
+      currentRoles={currentRoles}
       previousRoles={previousRoles}
       about={about}
       projects={projects}
       skills={skills}
+      highlights={highlights}
+      education={education}
       socials={[
         { label: "GitHub", href: "https://github.com/rsanghvi21" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/rahul-sanghvi-" },

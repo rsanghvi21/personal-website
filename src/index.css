@@ -6,6 +6,10 @@ body {
   margin: 0;
   background: #0c0c0e;
   color-scheme: dark;
+  /* Never scroll sideways. `clip` (not `hidden`) keeps the sticky nav working,
+     and overscroll-behavior stops the touchpad's sideways bounce/swipe. */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 html[data-theme="light"],

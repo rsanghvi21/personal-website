@@ -19,10 +19,14 @@ export type QuietRole = {
   period: string
   location?: string
   href?: string
+  /** One line under the title, always visible. */
+  summary?: string
 }
 
 export type QuietProject = {
   name: string
+  /** One line under the name in the list, visible without opening the row. */
+  summary?: string
   description?: string
   year?: string
   tags?: string[]
@@ -34,6 +38,8 @@ export type QuietProject = {
 export type QuietLink = { label: string; href: string }
 
 export type QuietSkillGroup = { label: string; items: string[] }
+
+export type QuietHighlight = { title: string; detail?: string; date?: string; href?: string }
 
 export interface QuietPortfolioTemplateProps {
   /** First name, bold in the intro. */
@@ -47,12 +53,18 @@ export interface QuietPortfolioTemplateProps {
   avatar?: string | React.ReactNode
   /** A short line under the avatar's dot, e.g. "Open to new projects". Empty hides the dot. */
   status?: string
-  currentRole?: QuietRole | null
+  /** Roles held now, each shown as a card. */
+  currentRoles?: QuietRole[]
+  /** Earlier roles, shown as a timeline under the current ones. */
   previousRoles?: QuietRole[]
   about?: React.ReactNode
   projects?: QuietProject[]
   /** Grouped skills, shown after Recent work. Empty hides the section. */
   skills?: QuietSkillGroup[]
+  /** Awards and certifications. Empty hides the section. */
+  highlights?: QuietHighlight[]
+  /** Schools, rendered like roles (title = degree, company = school). Empty hides the section. */
+  education?: QuietRole[]
   socials?: QuietLink[]
   /** IANA zone for the footer clock. */
   timeZone?: string
@@ -152,7 +164,7 @@ const QPT_CSS = `
 .qpt-sun-rays{transform-origin:12px 12px;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .qpt-root[data-theme="dark"] .qpt-sun-rays{transform:scale(.4) rotate(45deg);opacity:0}
 
-.qpt-intro{display:flex;align-items:flex-start;gap:24px;margin-bottom:44px}
+.qpt-intro{position:relative;z-index:5;display:flex;align-items:flex-start;gap:24px;margin-bottom:44px}
 .qpt-avatar{position:relative;width:56px;height:56px;flex:none;border-radius:999px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .qpt-avatar:hover{transform:rotate(-6deg) scale(1.05)}
 .qpt-avatar-clip{width:56px;height:56px;border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px var(--qpt-line)}
@@ -165,10 +177,11 @@ const QPT_CSS = `
 .qpt-hello{position:relative;display:inline-block}
 .qpt-hello-btn{color:var(--qpt-fg);font-weight:500;background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:1px;transition:background-size .3s,color .2s}
 .qpt-hello-btn:hover{color:var(--qpt-accent)}
-.qpt-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:25;width:236px;padding:6px;border:1px solid var(--qpt-line);border-radius:12px;background:var(--qpt-bg);box-shadow:var(--qpt-shadow);animation:qpt-pop .22s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:top left}
-.qpt-pop-row{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--qpt-fg);transition:background-color .15s}
+.qpt-pop{position:absolute;left:0;top:calc(100% + 10px);z-index:25;width:236px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:6px;border:1px solid var(--qpt-line);border-radius:12px;background:var(--qpt-bg);box-shadow:var(--qpt-shadow);animation:qpt-pop .22s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:top left}
+.qpt-pop-row{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--qpt-fg);transition:background-color .15s}
 .qpt-pop-row:hover{background:var(--qpt-chip)}
-.qpt-pop-row small{margin-left:auto;font-size:12px;color:var(--qpt-faint)}
+.qpt-pop-row{white-space:nowrap}
+.qpt-pop-row small{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--qpt-faint)}
 .qpt-pop-sep{height:1px;margin:6px 4px;background:var(--qpt-line)}
 .qpt-pop-links{display:flex;flex-wrap:wrap;gap:4px;padding:2px 4px 4px}
 .qpt-pop-links a{font-size:12.5px;color:var(--qpt-muted);padding:4px 8px;border-radius:6px;background:var(--qpt-chip);transition:color .15s}
@@ -178,24 +191,22 @@ const QPT_CSS = `
 .qpt-label{display:flex;align-items:center;gap:16px;margin:0 0 18px;font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--qpt-muted)}
 .qpt-label::after{content:"";flex:1;height:1px;background:var(--qpt-line)}
 .qpt-card{border:1px solid var(--qpt-line);border-radius:6px;background:var(--qpt-card);transition:background-color .35s,border-color .35s}
-.qpt-role{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:15px 16px 14px}
+.qpt-cards{display:grid;gap:10px}
+.qpt-role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 16px;padding:15px 16px 14px}
+.qpt-role-sum{flex-basis:100%;margin:6px 0 0;font-size:14.5px;line-height:1.55;color:var(--qpt-soft);text-wrap:pretty}
+.qpt-sublabel{margin:22px 0 0 2px;font-size:13px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--qpt-faint)}
 .qpt-role-title{font-size:17px;font-weight:500;line-height:1.35}
 .qpt-role-meta{margin-top:3px;font-size:13px;color:var(--qpt-muted);font-variant-numeric:tabular-nums}
 .qpt-role-right{text-align:right;flex:none}
 .qpt-role-co{font-size:15px;font-weight:500;line-height:1.4}
 a.qpt-role-co{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .3s}
 a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
-.qpt-more{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0 12px;padding:6px 6px;border-radius:8px;font-size:15px;color:var(--qpt-muted);transition:color .2s}
-.qpt-more:hover{color:var(--qpt-fg)}
-.qpt-more svg{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.qpt-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .qpt-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .qpt-fold[data-open="true"]{grid-template-rows:1fr}
 .qpt-fold>div{overflow:hidden;min-height:0}
 .qpt-timeline{position:relative;margin:10px 0 0;padding:0 0 0 17px;list-style:none}
 .qpt-timeline::before{content:"";position:absolute;left:4px;top:18px;bottom:18px;width:1px;background:var(--qpt-line)}
-.qpt-timeline li{position:relative;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 45ms)}
-.qpt-fold[data-open="true"] .qpt-timeline li{opacity:1;transform:none}
+.qpt-timeline li{position:relative}
 .qpt-timeline li::before{content:"";position:absolute;left:-16px;top:21px;width:7px;height:7px;border-radius:99px;background:var(--qpt-bg);box-shadow:inset 0 0 0 1.5px var(--qpt-faint)}
 .qpt-timeline .qpt-role{padding:12px 16px 12px 12px;border-radius:6px;transition:background-color .2s}
 .qpt-timeline .qpt-role:hover{background:var(--qpt-card)}
@@ -215,10 +226,20 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 
 .qpt-work{margin:0;padding:0;list-style:none}
 .qpt-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;font-size:17px;color:var(--qpt-fg)}
-.qpt-row-name{display:flex;align-items:baseline;gap:10px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.qpt-row-text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;text-align:left;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.qpt-row-name{display:flex;align-items:baseline;gap:10px}
+.qpt-row-sum{margin-top:2px;font-size:14px;line-height:1.45;color:var(--qpt-muted);text-wrap:pretty}
+.qpt-highlights{margin:0;padding:0;list-style:none}
+.qpt-highlights li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:11px 0;border-top:1px solid var(--qpt-line)}
+.qpt-highlights li:first-child{border-top:0;padding-top:2px}
+.qpt-hl-title{font-size:16px;color:var(--qpt-fg)}
+a.qpt-hl-title{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .3s}
+a.qpt-hl-title:hover{background-size:100% 1px;background-position:0 100%}
+.qpt-hl-detail{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--qpt-muted)}
+.qpt-hl-date{flex:none;font-size:13px;color:var(--qpt-faint);font-variant-numeric:tabular-nums}
 .qpt-row-year{font-size:13px;color:var(--qpt-faint);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .35s;font-variant-numeric:tabular-nums}
 .qpt-row-arrow{color:var(--qpt-muted);transition:transform .4s cubic-bezier(.3,1.4,.5,1),color .2s}
-.qpt-work li:hover .qpt-row-name,.qpt-row:focus-visible .qpt-row-name{transform:translateX(4px)}
+.qpt-work li:hover .qpt-row-text,.qpt-row:focus-visible .qpt-row-text{transform:translateX(4px)}
 .qpt-work li:hover .qpt-row-year,.qpt-row[aria-expanded="true"] .qpt-row-year{opacity:1;transform:none}
 .qpt-work li:hover .qpt-row-arrow{color:var(--qpt-fg);transform:translateX(3px)}
 .qpt-row[aria-expanded="true"] .qpt-row-arrow{transform:rotate(90deg);color:var(--qpt-fg)}
@@ -232,8 +253,8 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-visit{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--qpt-fg);margin-left:4px}
 .qpt-visit:hover{color:var(--qpt-accent)}
 
-.qpt-preview{position:fixed;left:0;top:0;z-index:40;width:216px;pointer-events:none;border-radius:10px;overflow:hidden;background:var(--qpt-bg);box-shadow:0 0 0 1px var(--qpt-line),0 18px 40px -16px rgba(0,0,0,.35);opacity:0;transition:opacity .2s ease;will-change:transform}
-.qpt-preview[data-show="true"]{opacity:1}
+.qpt-preview{position:fixed;left:0;top:0;z-index:40;width:216px;pointer-events:none;border-radius:10px;overflow:hidden;background:var(--qpt-bg);box-shadow:0 0 0 1px var(--qpt-line),0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s;will-change:transform}
+.qpt-preview[data-show="true"]{opacity:1;visibility:visible}
 .qpt-preview-art{width:216px;height:135px}
 .qpt-preview-cap{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;color:var(--qpt-muted)}
 .qpt-preview-cap b{color:var(--qpt-fg);font-weight:500}
@@ -286,7 +307,9 @@ a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-sep{margin:0 6px}
 .qpt-intro{gap:16px}
 .qpt-role{flex-direction:column;gap:6px}
-.qpt-role-right{text-align:left;display:flex;gap:8px;align-items:baseline}
+.qpt-role-right{text-align:left;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.qpt-highlights li{flex-direction:column;gap:2px}
+.qpt-role-sum{margin-top:4px}
 .qpt-role-right .qpt-role-meta{margin:0}
 .qpt-about{padding:22px 18px}
 .qpt-skill-row{grid-template-columns:1fr;gap:8px}
@@ -308,11 +331,13 @@ export default function QuietPortfolioTemplate({
   email = "",
   avatar,
   status = "",
-  currentRole = null,
+  currentRoles = [],
   previousRoles = DEFAULT_PREVIOUS,
   about,
   projects = DEFAULT_PROJECTS,
   skills = [],
+  highlights = [],
+  education = [],
   socials = DEFAULT_SOCIALS,
   timeZone = "UTC",
   accent = "#f2682a",
@@ -328,7 +353,6 @@ export default function QuietPortfolioTemplate({
   const [theme, setTheme] = React.useState<Theme>(defaultTheme === "dark" ? "dark" : "light")
   const [paletteOpen, setPaletteOpen] = React.useState(false)
   const [openProject, setOpenProject] = React.useState(null as number | null)
-  const [rolesOpen, setRolesOpen] = React.useState(false)
   const [toast, setToast] = React.useState(null as { id: number; text: string } | null)
   const [mod, setMod] = React.useState("⌘")
 
@@ -476,47 +500,37 @@ export default function QuietPortfolioTemplate({
               </div>
             </section>
 
-            {currentRole || previousRoles.length ? (
-              <section {...rise("qpt-section")}>
-                <h2 className="qpt-label">Work</h2>
-                {currentRole ? (
-                  <div className="qpt-card">
-                    <RoleRow role={currentRole} />
-                  </div>
-                ) : null}
-                {previousRoles.length ? (
-                  <>
-                    <button
-                      type="button"
-                      className="qpt-more"
-                      aria-expanded={rolesOpen}
-                      aria-controls={uid + "-roles"}
-                      onClick={() => setRolesOpen((o) => !o)}
-                    >
-                      <ChevronIcon />
-                      Previous roles
-                      <span className="qpt-count">{previousRoles.length}</span>
-                    </button>
-                    <div className="qpt-fold" data-open={rolesOpen} id={uid + "-roles"}>
-                      <div>
-                        <ol className="qpt-timeline" aria-hidden={!rolesOpen}>
-                          {previousRoles.map((r, k) => (
-                            <li key={r.title + r.company + k} style={{ "--i": k } as React.CSSProperties}>
-                              <RoleRow role={r} tabbable={rolesOpen} />
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    </div>
-                  </>
-                ) : null}
-              </section>
-            ) : null}
-
             {about ? (
               <section {...rise("qpt-section")}>
                 <h2 className="qpt-label">What I do</h2>
                 <div className="qpt-card qpt-about">{typeof about === "string" ? <p>{about}</p> : about}</div>
+              </section>
+            ) : null}
+
+            {currentRoles.length || previousRoles.length ? (
+              <section {...rise("qpt-section")}>
+                <h2 className="qpt-label">Work</h2>
+                {currentRoles.length ? (
+                  <div className="qpt-cards">
+                    {currentRoles.map((r, k) => (
+                      <div className="qpt-card" key={r.title + r.company + k}>
+                        <RoleRow role={r} />
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {previousRoles.length ? (
+                  <>
+                    <h3 className="qpt-sublabel">Previously</h3>
+                    <ol className="qpt-timeline">
+                      {previousRoles.map((r, k) => (
+                        <li key={r.title + r.company + k}>
+                          <RoleRow role={r} />
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                ) : null}
               </section>
             ) : null}
 
@@ -544,6 +558,42 @@ export default function QuietPortfolioTemplate({
                     </div>
                   ))}
                 </dl>
+              </section>
+            ) : null}
+
+            {highlights.length ? (
+              <section {...rise("qpt-section")}>
+                <h2 className="qpt-label">Awards &amp; certifications</h2>
+                <ul className="qpt-highlights">
+                  {highlights.map((h) => (
+                    <li key={h.title}>
+                      <div>
+                        {h.href ? (
+                          <a className="qpt-hl-title" href={h.href} target="_blank" rel="noreferrer">
+                            {h.title}
+                          </a>
+                        ) : (
+                          <span className="qpt-hl-title">{h.title}</span>
+                        )}
+                        {h.detail ? <span className="qpt-hl-detail">{h.detail}</span> : null}
+                      </div>
+                      {h.date ? <span className="qpt-hl-date">{h.date}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {education.length ? (
+              <section {...rise("qpt-section")}>
+                <h2 className="qpt-label">Education</h2>
+                <div className="qpt-cards">
+                  {education.map((r, k) => (
+                    <div className="qpt-card" key={r.title + r.company + k}>
+                      <RoleRow role={r} />
+                    </div>
+                  ))}
+                </div>
               </section>
             ) : null}
           </>
@@ -650,6 +700,26 @@ function Nav({
 function SayHello({ email, socials, onCopy }: { email: string; socials: QuietLink[]; onCopy: () => void }) {
   const [open, setOpen] = React.useState(false)
   const ref = React.useRef(null as HTMLSpanElement | null)
+  const popRef = React.useRef(null as HTMLSpanElement | null)
+
+  // The button sits mid-sentence, so the popover can start near the right edge.
+  // Nudge it back so it stays at least 12px inside the window on both sides.
+  React.useLayoutEffect(() => {
+    const pop = popRef.current
+    if (!open || !pop) return
+    const place = () => {
+      pop.style.left = "0px"
+      const vw = document.documentElement.clientWidth
+      const r = pop.getBoundingClientRect()
+      let shift = 0
+      if (r.right > vw - 12) shift = vw - 12 - r.right
+      if (r.left + shift < 12) shift = 12 - r.left
+      pop.style.left = shift + "px"
+    }
+    place()
+    addEventListener("resize", place)
+    return () => removeEventListener("resize", place)
+  }, [open])
 
   React.useEffect(() => {
     if (!open) return
@@ -673,7 +743,7 @@ function SayHello({ email, socials, onCopy }: { email: string; socials: QuietLin
         Say hello
       </button>
       {open ? (
-        <span className="qpt-pop" role="menu" style={{ display: "block" }}>
+        <span className="qpt-pop" role="menu" ref={popRef} style={{ display: "block" }}>
           {email ? (
             <>
               <button
@@ -711,7 +781,7 @@ function SayHello({ email, socials, onCopy }: { email: string; socials: QuietLin
   )
 }
 
-function RoleRow({ role, tabbable = true }: { role: QuietRole; tabbable?: boolean }) {
+function RoleRow({ role }: { role: QuietRole }) {
   return (
     <div className="qpt-role">
       <div>
@@ -720,7 +790,7 @@ function RoleRow({ role, tabbable = true }: { role: QuietRole; tabbable?: boolea
       </div>
       <div className="qpt-role-right">
         {role.href ? (
-          <a className="qpt-role-co" href={role.href} target="_blank" rel="noreferrer" tabIndex={tabbable ? undefined : -1}>
+          <a className="qpt-role-co" href={role.href} target="_blank" rel="noreferrer">
             {role.company}
           </a>
         ) : (
@@ -728,6 +798,7 @@ function RoleRow({ role, tabbable = true }: { role: QuietRole; tabbable?: boolea
         )}
         {role.location ? <div className="qpt-role-meta">{role.location}</div> : null}
       </div>
+      {role.summary ? <p className="qpt-role-sum">{role.summary}</p> : null}
     </div>
   )
 }
@@ -769,7 +840,11 @@ function ProjectList({
     const dx = t.x - p.x
     p.x += dx * 0.18
     p.y += (t.y - p.y) * 0.18
-    if (el) el.style.transform = "translate(" + (p.x + 22).toFixed(1) + "px," + (p.y - 70).toFixed(1) + "px) rotate(" + Math.max(-8, Math.min(8, dx * 0.08)).toFixed(2) + "deg)"
+    // Sit right of the pointer; flip to its left when the card would cross the window edge.
+    const cardW = el?.offsetWidth || 216
+    const vw = document.documentElement.clientWidth
+    const x = p.x + 22 + cardW <= vw - 8 ? p.x + 22 : Math.max(8, p.x - 22 - cardW)
+    if (el) el.style.transform = "translate(" + x.toFixed(1) + "px," + (p.y - 70).toFixed(1) + "px) rotate(" + Math.max(-8, Math.min(8, dx * 0.08)).toFixed(2) + "deg)"
     raf.current = Math.abs(dx) + Math.abs(t.y - p.y) > 0.3 ? requestAnimationFrame(tick) : 0
   }, [])
 
@@ -804,9 +879,12 @@ function ProjectList({
                 aria-controls={panel}
                 onClick={() => onOpen(isOpen ? null : k)}
               >
-                <span className="qpt-row-name">
-                  {p.name}
-                  {p.year ? <span className="qpt-row-year">{p.year}</span> : null}
+                <span className="qpt-row-text">
+                  <span className="qpt-row-name">
+                    {p.name}
+                    {p.year ? <span className="qpt-row-year">{p.year}</span> : null}
+                  </span>
+                  {p.summary ? <span className="qpt-row-sum">{p.summary}</span> : null}
                 </span>
                 <span className="qpt-row-arrow">
                   <ArrowIcon />
@@ -1155,13 +1233,6 @@ function ArrowIcon({ flip }: { flip?: boolean }) {
   return (
     <svg {...ico} width={18} height={18} style={flip ? { transform: "scaleX(-1)" } : undefined}>
       <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  )
-}
-function ChevronIcon() {
-  return (
-    <svg {...ico}>
-      <path d="M6 9l6 6 6-6" />
     </svg>
   )
 }
