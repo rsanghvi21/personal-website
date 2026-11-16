@@ -39,7 +39,7 @@ const previousRoles: QuietRole[] = [
     company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
-    summary: "Automated device rollouts with PowerShell, Intune, and Autopilot, scaling from 40 to 200 devices a month across 17 sites.",
+    summary: "Automated hardware rollout, scaling from 40 to 200 devices a month across 17 sites.",
   },
   {
     title: "VR Developer Intern",
@@ -80,9 +80,10 @@ const projects: QuietProject[] = [
     name: "Donor impact platform",
     summary: "Donor portal, staff dashboard, and source-grounded SMS outreach for a nonprofit.",
     description:
-      "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. Donors get a portal with their giving history and the impact it supported, and staff get a financial dashboard. Staff can also generate SMS outreach with Gemini, grounded in the foundation's approved stories through pgvector search. Every draft cites its sources and needs staff approval before it is sent, and donors can reply STOP to opt out.",
+      "The donor impact platform helps the Sturge-Weber Foundation show donors where their money goes. Donors get a portal with their giving history and impact, staff get a financial dashboard, and Gemini drafts SMS outreach grounded in the foundation's approved stories, which staff review before anything is sent. I co-built it with three teammates in 24 hours at JPMorganChase's Code for Good.",
     year: "2026",
     tags: ["React", "TypeScript", "Supabase", "Gemini", "pgvector"],
+    href: "https://lnkd.in/p/d-7x4kgz",
   },
   {
     name: "BuckeyeGrub",
