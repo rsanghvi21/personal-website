@@ -53,7 +53,7 @@ const previousRoles: QuietRole[] = [
     company: "Darrah Electric Company",
     period: "Jun – Aug 2024",
     location: "Cleveland, OH",
-    summary: "Prepared parts for power supply assemblies and managed inventory.",
+    summary: "Prepared heat sinks and sleeving for semiconductor and power supply assemblies.",
   },
 ]
 
