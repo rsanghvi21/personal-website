@@ -67,7 +67,6 @@ const projects: QuietProject[] = [
     year: "2026",
     tags: ["PyTorch", "BERT", "LLMs"],
     href: "https://devpost.com/software/distill-fnk4as",
-    hue: 205,
   },
   {
     name: "Understudy",
@@ -77,7 +76,6 @@ const projects: QuietProject[] = [
     year: "2026",
     tags: ["Python", "AI agents", "Kubernetes", "Z3"],
     href: "https://github.com/Harikeshav-R/Understudy",
-    hue: 280,
   },
   {
     name: "Donor impact platform",
@@ -86,7 +84,6 @@ const projects: QuietProject[] = [
       "I co-built this with three teammates in 24 hours at JPMorganChase's Code for Good for the Sturge-Weber Foundation. Donors get a portal with their giving history and the impact it supported, and staff get a financial dashboard. Staff can also generate SMS outreach with Gemini, grounded in the foundation's approved stories through pgvector search. Every draft cites its sources and needs staff approval before it is sent, and donors can reply STOP to opt out.",
     year: "2026",
     tags: ["React", "TypeScript", "Supabase", "Gemini", "pgvector"],
-    hue: 170,
   },
   {
     name: "BuckeyeGrub",
@@ -96,7 +93,6 @@ const projects: QuietProject[] = [
     year: "2026",
     tags: ["TypeScript", "Gemini"],
     href: "https://github.com/rsanghvi21/buckeyegrub",
-    hue: 0,
   },
   {
     name: "LeadForge",
@@ -105,7 +101,6 @@ const projects: QuietProject[] = [
       "LeadForge uses six AI agents to find sales leads, research them, write outreach, and book meetings. I co-built it at Hack OHI/O with LangGraph, FastAPI, and React.",
     year: "2025",
     tags: ["LangGraph", "FastAPI", "AWS"],
-    hue: 30,
   },
   {
     name: "Autonomous robot",
@@ -115,7 +110,6 @@ const projects: QuietProject[] = [
     year: "2025",
     tags: ["C++", "Hardware", "CAD"],
     href: "https://u.osu.edu/feh250150f1/",
-    hue: 140,
   },
 ]
 

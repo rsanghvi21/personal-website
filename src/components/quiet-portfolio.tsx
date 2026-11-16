@@ -31,8 +31,6 @@ export type QuietProject = {
   year?: string
   tags?: string[]
   href?: string
-  /** 0–360. Tints the generated cover; derived from the name when omitted. */
-  hue?: number
 }
 
 export type QuietLink = { label: string; href: string }
@@ -121,16 +119,6 @@ function filterCommands<T extends Command>(commands: T[], query: string): T[] {
 }
 // #endregion search
 
-// #region art
-function hashString(s: string): number {
-  let h = 2166136261
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i)
-    h = Math.imul(h, 16777619)
-  }
-  return h >>> 0
-}
-// #endregion art
 
 const QPT_CSS = `
 .qpt-root{--qpt-bg:#ffffff;--qpt-fg:#111113;--qpt-soft:#3f3f46;--qpt-muted:#6e6e76;--qpt-faint:#a1a1a9;--qpt-line:#e8e8eb;--qpt-card:#fafafa;--qpt-chip:#f1f1f3;--qpt-glass:rgba(255,255,255,.78);--qpt-shadow:0 1px 2px rgba(17,17,19,.04),0 8px 24px -12px rgba(17,17,19,.12);position:relative;isolation:isolate;background:var(--qpt-bg);color:var(--qpt-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;line-height:1.5;transition:background-color .35s ease,color .35s ease}
@@ -439,9 +427,9 @@ export default function QuietPortfolioTemplate({
         id: "project:" + i,
         group: "Recent projects",
         label: p.name,
-        hint: p.description,
-        keywords: (p.tags ?? []).join(" ") + " " + (p.description ?? ""),
-        icon: <ProjectSwatch name={p.name} hue={p.hue} />,
+        hint: p.summary ?? p.description,
+        keywords: (p.tags ?? []).join(" ") + " " + (p.summary ?? "") + " " + (p.description ?? ""),
+        icon: <FolderIcon />,
         run: () => revealProject(i),
       }),
     )
@@ -1075,12 +1063,6 @@ function DrawnAvatar({ id, label }: { id: string; label: string }) {
   )
 }
 
-// Each project gets a cover generated from its name: one of six motifs, tinted
-// by its hue. No two names look alike, and nothing needs uploading.
-function ProjectSwatch({ name, hue }: { name: string; hue?: number }) {
-  const hh = hue ?? hashString(name) % 360
-  return <span style={{ width: 12, height: 12, borderRadius: 4, background: "hsl(" + hh + " 72% 55%)", display: "block" }} />
-}
 
 /* ---------------------------------------------------------------- icons */
 
@@ -1114,6 +1096,13 @@ function SearchIcon() {
     <svg {...ico} width={18} height={18}>
       <circle cx="11" cy="11" r="7" />
       <path d="M20 20l-3.5-3.5" />
+    </svg>
+  )
+}
+function FolderIcon() {
+  return (
+    <svg {...ico}>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
     </svg>
   )
 }
