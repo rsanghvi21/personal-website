@@ -140,26 +140,6 @@ const about = (
   </>
 )
 
-function Monogram() {
-  return (
-    <svg width={56} height={56} viewBox="0 0 56 56" role="img" aria-label="Rahul Sanghvi">
-      <rect width="56" height="56" fill="#18181b" />
-      <text
-        x="28"
-        y="34.5"
-        textAnchor="middle"
-        fontSize="19"
-        fontWeight="600"
-        fill="#fafafa"
-        fontFamily="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Arial,sans-serif"
-        letterSpacing="-0.4"
-      >
-        RS
-      </text>
-    </svg>
-  )
-}
-
 function syncPageTheme(theme: "light" | "dark") {
   document.documentElement.dataset.theme = theme
 }
@@ -176,7 +156,7 @@ export default function App() {
       status="CSE at Ohio State, class of 2028"
       accent="#b4363f"
       defaultTheme="dark"
-      avatar={<Monogram />}
+      avatar="/rahul.jpg"
       currentRole={currentRole}
       previousRoles={previousRoles}
       about={about}
