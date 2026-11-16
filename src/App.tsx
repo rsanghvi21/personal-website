@@ -126,6 +126,7 @@ const skills: QuietSkillGroup[] = [
       "LangGraph",
       "TensorFlow",
       "PyTorch",
+      "Hugging Face",
       "Claude",
       "GPT-4o",
       "Gemini",
@@ -135,7 +136,7 @@ const skills: QuietSkillGroup[] = [
   },
   {
     label: "Backend & Web",
-    items: ["React.js", "Vue.js", "Node.js", "FastAPI", "REST APIs", "Microservices"],
+    items: ["React.js", "Vue.js", "Node.js", "FastAPI", "REST APIs", "Microservices", "Playwright"],
   },
   {
     label: "Cloud & DevOps",
