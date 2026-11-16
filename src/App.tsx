@@ -80,7 +80,7 @@ const projects: QuietProject[] = [
     name: "Donor impact platform",
     summary: "Donor portal, staff dashboard, and source-grounded SMS outreach for a nonprofit.",
     description:
-      "The donor impact platform helps the Sturge-Weber Foundation show donors where their money goes. Donors get a portal with their giving history and impact, staff get a financial dashboard, and Gemini drafts SMS outreach grounded in the foundation's approved stories, which staff review before anything is sent. I co-built it with three teammates in 24 hours at JPMorganChase's Code for Good.",
+      "The donor impact platform helps the Sturge-Weber Foundation show donors where their money goes. Donors get a portal with their giving history and impact, staff get a financial dashboard with a Sankey diagram of how donations flow to programs, and Gemini drafts SMS outreach grounded in the foundation's approved stories, which staff review before anything is sent. I co-built it with three teammates in 24 hours at JPMorganChase's Code for Good.",
     year: "2026",
     tags: ["React", "TypeScript", "Supabase", "Gemini", "pgvector"],
     href: "https://lnkd.in/p/d-7x4kgz",
