@@ -31,7 +31,8 @@ const previousRoles: QuietRole[] = [
     company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
-    summary: "Automated Windows device rollouts across 17 sites.",
+    summary:
+      "On the infrastructure team, built a PowerShell pipeline on Microsoft Intune and Windows Autopilot that automated device imaging, naming, and labeling, taking rollouts from 40 to 200 devices a month across 17 plant and corporate sites. Led the server monitoring migration to a new Zabbix instance with no loss in uptime, and wrote 6 ServiceNow SOPs for device rollout and lifecycle processes.",
   },
   {
     title: "VR Developer Intern",
@@ -59,6 +60,16 @@ const projects: QuietProject[] = [
     tags: ["PyTorch", "BERT", "LLMs"],
     href: "https://devpost.com/software/distill-fnk4as",
     hue: 205,
+  },
+  {
+    name: "Understudy",
+    summary: "Incident-response agent that tests every fix on live production twins before it touches production.",
+    description:
+      "When an alert fires, Understudy generates several candidate fixes, forks an isolated twin of production for each, mirrors live traffic into all of them, and scores the results against a shared set of invariants. The winning fix then goes to a Z3-backed safety kernel that can veto it before anything reaches production. I co-built it with a teammate for the Multi-App AI Agent Hackathon.",
+    year: "2026",
+    tags: ["Python", "AI agents", "Kubernetes", "Z3"],
+    href: "https://github.com/Harikeshav-R/Understudy",
+    hue: 280,
   },
   {
     name: "Donor impact platform",
@@ -90,12 +101,12 @@ const projects: QuietProject[] = [
   },
   {
     name: "Autonomous robot",
-    summary: "C++ robot that completes a course on its own.",
+    summary: "C++ robot for the Fundamentals of Engineering Honors design project.",
     description:
-      "An autonomous robot for the First-Year Engineering program that completes a course on its own using sensors and encoders. I wrote the C++ code, helped with the CAD models, and did the soldering.",
+      "An autonomous robot for the Fundamentals of Engineering Honors (1282) design project that completes a course on its own using sensors and encoders. I wrote the C++ code, helped with the CAD models, and did the soldering. The team site covers the build, electrical system, code, and testing.",
     year: "2025",
-    tags: ["C++", "Hardware"],
-    href: "https://github.com/rsanghvi21/F1Robot2025",
+    tags: ["C++", "Hardware", "CAD"],
+    href: "https://u.osu.edu/feh250150f1/",
     hue: 140,
   },
 ]
@@ -130,12 +141,12 @@ const skills: QuietSkillGroup[] = [
   },
 ]
 
+// Newest first.
 const highlights: QuietHighlight[] = [
   {
-    title: "3rd place, The Token Company sponsor track",
-    detail: "NexHacks at Carnegie Mellon, for Distill",
-    date: "Jan 2026",
-    href: "https://devpost.com/software/distill-fnk4as",
+    title: "JPMorganChase Code for Good",
+    detail: "24-hour build for the Sturge-Weber Foundation",
+    date: "Nov 2026",
   },
   {
     title: "AWS Certified Cloud Practitioner",
@@ -143,9 +154,15 @@ const highlights: QuietHighlight[] = [
     date: "Sep 2026",
   },
   {
-    title: "JPMorganChase Code for Good",
-    detail: "24-hour build for the Sturge-Weber Foundation",
-    date: "Nov 2026",
+    title: "Dean's List",
+    detail: "The Ohio State University, all 5 semesters",
+    date: "2024 – 2026",
+  },
+  {
+    title: "3rd place, The Token Company sponsor track",
+    detail: "NexHacks at Carnegie Mellon, for Distill",
+    date: "Jan 2026",
+    href: "https://devpost.com/software/distill-fnk4as",
   },
 ]
 
@@ -156,7 +173,7 @@ const education: QuietRole[] = [
     period: "Aug 2024 – May 2028",
     location: "Columbus, OH",
     summary:
-      "Specialization in AI, minor in business. GPA 3.7. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
+      "Specialization in AI, minor in business. GPA 3.7, Dean's List all 5 semesters. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
   },
 ]
 
