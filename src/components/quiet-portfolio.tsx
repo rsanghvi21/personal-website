@@ -223,8 +223,8 @@ a.qpt-role-co:hover{text-decoration-color:currentColor}
 .qpt-highlights li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:11px 0;border-top:1px solid var(--qpt-line)}
 .qpt-highlights li:first-child{border-top:0;padding-top:2px}
 .qpt-hl-title{font-size:16px;color:var(--qpt-fg)}
-a.qpt-hl-title{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .3s}
-a.qpt-hl-title:hover{background-size:100% 1px;background-position:0 100%}
+a.qpt-hl-title{text-decoration:underline;text-decoration-color:var(--qpt-faint);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s}
+a.qpt-hl-title:hover{text-decoration-color:currentColor}
 .qpt-hl-detail{display:block;margin-top:2px;font-size:14px;line-height:1.5;color:var(--qpt-muted)}
 .qpt-hl-date{flex:none;font-size:13px;color:var(--qpt-faint);font-variant-numeric:tabular-nums}
 .qpt-row-year{font-size:13px;color:var(--qpt-faint);opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .35s;font-variant-numeric:tabular-nums}
