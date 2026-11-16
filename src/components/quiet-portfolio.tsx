@@ -20,7 +20,7 @@ export type QuietRole = {
   location?: string
   href?: string
   /** One line under the title, always visible. */
-  summary?: string
+  summary?: React.ReactNode
 }
 
 export type QuietProject = {
@@ -59,7 +59,7 @@ export interface QuietPortfolioTemplateProps {
   previousRoles?: QuietRole[]
   about?: React.ReactNode
   projects?: QuietProject[]
-  /** Grouped skills, shown after Recent work. Empty hides the section. */
+  /** Grouped skills, shown after Recent projects. Empty hides the section. */
   skills?: QuietSkillGroup[]
   /** Awards and certifications. Empty hides the section. */
   highlights?: QuietHighlight[]
@@ -199,8 +199,10 @@ const QPT_CSS = `
 .qpt-role-meta{margin-top:3px;font-size:13px;color:var(--qpt-muted);font-variant-numeric:tabular-nums}
 .qpt-role-right{text-align:right;flex:none}
 .qpt-role-co{font-size:15px;font-weight:500;line-height:1.4}
-a.qpt-role-co{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:100% 100%;background-repeat:no-repeat;transition:background-size .3s}
-a.qpt-role-co:hover{background-size:100% 1px;background-position:0 100%}
+a.qpt-role-co{text-decoration:underline;text-decoration-color:var(--qpt-faint);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s,color .2s}
+a.qpt-role-co:hover{text-decoration-color:currentColor}
+.qpt-role-sum a{color:var(--qpt-fg);text-decoration:underline;text-decoration-color:var(--qpt-faint);text-underline-offset:3px;transition:text-decoration-color .2s}
+.qpt-role-sum a:hover{text-decoration-color:currentColor}
 .qpt-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
 .qpt-fold[data-open="true"]{grid-template-rows:1fr}
 .qpt-fold>div{overflow:hidden;min-height:0}
@@ -245,19 +247,13 @@ a.qpt-hl-title:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-row[aria-expanded="true"] .qpt-row-arrow{transform:rotate(90deg);color:var(--qpt-fg)}
 .qpt-work[data-hovering="true"] li:not(:hover) .qpt-row:not([aria-expanded="true"]){color:var(--qpt-faint)}
 .qpt-row{transition:color .25s}
-.qpt-detail{display:flex;gap:16px;padding:6px 0 16px 4px}
-.qpt-detail-art{width:112px;height:70px;border-radius:6px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--qpt-line)}
+.qpt-detail{padding:6px 0 16px 4px}
 .qpt-detail p{margin:0 0 10px;font-size:15px;line-height:1.55;color:var(--qpt-muted)}
 .qpt-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .qpt-tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--qpt-chip);color:var(--qpt-muted)}
 .qpt-visit{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--qpt-fg);margin-left:4px}
 .qpt-visit:hover{color:var(--qpt-accent)}
 
-.qpt-preview{position:fixed;left:0;top:0;z-index:40;width:216px;pointer-events:none;border-radius:10px;overflow:hidden;background:var(--qpt-bg);box-shadow:0 0 0 1px var(--qpt-line),0 18px 40px -16px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s;will-change:transform}
-.qpt-preview[data-show="true"]{opacity:1;visibility:visible}
-.qpt-preview-art{width:216px;height:135px}
-.qpt-preview-cap{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;font-size:12px;color:var(--qpt-muted)}
-.qpt-preview-cap b{color:var(--qpt-fg);font-weight:500}
 
 .qpt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:72px;padding-top:20px;border-top:1px solid var(--qpt-line);font-size:13px;color:var(--qpt-muted)}
 .qpt-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px}
@@ -313,7 +309,6 @@ a.qpt-hl-title:hover{background-size:100% 1px;background-position:0 100%}
 .qpt-role-right .qpt-role-meta{margin:0}
 .qpt-about{padding:22px 18px}
 .qpt-skill-row{grid-template-columns:1fr;gap:8px}
-.qpt-detail-art{display:none}
 }
 @media (prefers-reduced-motion:reduce){
 .qpt-root *,.qpt-root *::before,.qpt-root *::after{animation:none !important;transition-duration:.01ms !important}
@@ -442,7 +437,7 @@ export default function QuietPortfolioTemplate({
     projects.forEach((p, i) =>
       list.push({
         id: "project:" + i,
-        group: "Recent work",
+        group: "Recent projects",
         label: p.name,
         hint: p.description,
         keywords: (p.tags ?? []).join(" ") + " " + (p.description ?? ""),
@@ -536,7 +531,7 @@ export default function QuietPortfolioTemplate({
 
             {projects.length ? (
               <section {...rise("qpt-section")}>
-                <h2 className="qpt-label">Recent work</h2>
+                <h2 className="qpt-label">Recent projects</h2>
                 <ProjectList projects={projects} open={openProject} onOpen={setOpenProject} uid={uid} />
               </section>
             ) : null}
@@ -817,119 +812,55 @@ function ProjectList({
   uid: string
 }) {
   const [hover, setHover] = React.useState(null as number | null)
-  const previewRef = React.useRef(null as HTMLDivElement | null)
-  const target = React.useRef({ x: 0, y: 0 })
-  const pos = React.useRef({ x: 0, y: 0 })
-  const raf = React.useRef(0)
-  const [fine, setFine] = React.useState(false)
-
-  React.useEffect(() => {
-    if (typeof matchMedia !== "function") return
-    const mq = matchMedia("(hover: hover) and (pointer: fine)")
-    const set = () => setFine(mq.matches)
-    set()
-    mq.addEventListener?.("change", set)
-    return () => mq.removeEventListener?.("change", set)
-  }, [])
-
-  // The cover trails the pointer with a little lag, and leans into the motion.
-  const tick = React.useCallback(() => {
-    const el = previewRef.current
-    const p = pos.current
-    const t = target.current
-    const dx = t.x - p.x
-    p.x += dx * 0.18
-    p.y += (t.y - p.y) * 0.18
-    // Sit right of the pointer; flip to its left when the card would cross the window edge.
-    const cardW = el?.offsetWidth || 216
-    const vw = document.documentElement.clientWidth
-    const x = p.x + 22 + cardW <= vw - 8 ? p.x + 22 : Math.max(8, p.x - 22 - cardW)
-    if (el) el.style.transform = "translate(" + x.toFixed(1) + "px," + (p.y - 70).toFixed(1) + "px) rotate(" + Math.max(-8, Math.min(8, dx * 0.08)).toFixed(2) + "deg)"
-    raf.current = Math.abs(dx) + Math.abs(t.y - p.y) > 0.3 ? requestAnimationFrame(tick) : 0
-  }, [])
-
-  const onMove = (e: React.PointerEvent) => {
-    target.current = { x: e.clientX, y: e.clientY }
-    if (hover === null) pos.current = { ...target.current }
-    if (!raf.current) raf.current = requestAnimationFrame(tick)
-  }
-  React.useEffect(() => () => cancelAnimationFrame(raf.current), [])
-  // the card mounts after the first move; place it before it fades in
-  React.useLayoutEffect(() => {
-    if (hover !== null && !raf.current) raf.current = requestAnimationFrame(tick)
-  }, [hover, tick])
-
-  const shown = hover !== null && hover !== open && fine ? projects[hover] : null
-  const last = React.useRef(null as QuietProject | null)
-  if (shown) last.current = shown
-  const card = shown ?? last.current
 
   return (
-    <>
-      <ul className="qpt-work" data-hovering={hover !== null} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
-        {projects.map((p, k) => {
-          const isOpen = open === k
-          const panel = uid + "-p" + k
-          return (
-            <li key={p.name + k} data-qpt-project={k} onPointerEnter={() => setHover(k)}>
-              <button
-                type="button"
-                className="qpt-row"
-                aria-expanded={isOpen}
-                aria-controls={panel}
-                onClick={() => onOpen(isOpen ? null : k)}
-              >
-                <span className="qpt-row-text">
-                  <span className="qpt-row-name">
-                    {p.name}
-                    {p.year ? <span className="qpt-row-year">{p.year}</span> : null}
-                  </span>
-                  {p.summary ? <span className="qpt-row-sum">{p.summary}</span> : null}
+    <ul className="qpt-work" data-hovering={hover !== null} onPointerLeave={() => setHover(null)}>
+      {projects.map((p, k) => {
+        const isOpen = open === k
+        const panel = uid + "-p" + k
+        return (
+          <li key={p.name + k} data-qpt-project={k} onPointerEnter={() => setHover(k)}>
+            <button
+              type="button"
+              className="qpt-row"
+              aria-expanded={isOpen}
+              aria-controls={panel}
+              onClick={() => onOpen(isOpen ? null : k)}
+            >
+              <span className="qpt-row-text">
+                <span className="qpt-row-name">
+                  {p.name}
+                  {p.year ? <span className="qpt-row-year">{p.year}</span> : null}
                 </span>
-                <span className="qpt-row-arrow">
-                  <ArrowIcon />
-                </span>
-              </button>
-              <div className="qpt-fold" data-open={isOpen} id={panel}>
-                <div>
-                  <div className="qpt-detail" aria-hidden={!isOpen}>
-                    <div className="qpt-detail-art">
-                      <ProjectArt name={p.name} hue={p.hue} id={uid + "d" + k} />
-                    </div>
-                    <div>
-                      {p.description ? <p>{p.description}</p> : null}
-                      <div className="qpt-tags">
-                        {(p.tags ?? []).map((t) => (
-                          <span className="qpt-tag" key={t}>
-                            {t}
-                          </span>
-                        ))}
-                        {p.href ? (
-                          <a className="qpt-visit" href={p.href} target="_blank" rel="noreferrer" tabIndex={isOpen ? undefined : -1}>
-                            Visit <OutIcon />
-                          </a>
-                        ) : null}
-                      </div>
-                    </div>
+                {p.summary ? <span className="qpt-row-sum">{p.summary}</span> : null}
+              </span>
+              <span className="qpt-row-arrow">
+                <ArrowIcon />
+              </span>
+            </button>
+            <div className="qpt-fold" data-open={isOpen} id={panel}>
+              <div>
+                <div className="qpt-detail" aria-hidden={!isOpen}>
+                  {p.description ? <p>{p.description}</p> : null}
+                  <div className="qpt-tags">
+                    {(p.tags ?? []).map((t) => (
+                      <span className="qpt-tag" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                    {p.href ? (
+                      <a className="qpt-visit" href={p.href} target="_blank" rel="noreferrer" tabIndex={isOpen ? undefined : -1}>
+                        Visit <OutIcon />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               </div>
-            </li>
-          )
-        })}
-      </ul>
-      {fine && card ? (
-        <div ref={previewRef} className="qpt-preview" data-show={!!shown} aria-hidden="true">
-          <div className="qpt-preview-art">
-            <ProjectArt name={card.name} hue={card.hue} id={uid + "pv"} />
-          </div>
-          <div className="qpt-preview-cap">
-            <b>{card.name}</b>
-            <span>{card.year}</span>
-          </div>
-        </div>
-      ) : null}
-    </>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -1146,64 +1077,6 @@ function DrawnAvatar({ id, label }: { id: string; label: string }) {
 
 // Each project gets a cover generated from its name: one of six motifs, tinted
 // by its hue. No two names look alike, and nothing needs uploading.
-function ProjectArt({ name, hue, id }: { name: string; hue?: number; id: string }) {
-  const h = hashString(name)
-  const hh = hue ?? h % 360
-  const motif = h % 6
-  const ink = "hsl(" + hh + " 72% 52%)"
-  const deep = "hsl(" + hh + " 55% 28%)"
-  const bg = "hsl(" + hh + " 70% 94%)"
-  const mid = "hsl(" + hh + " 65% 80%)"
-  const rnd = (k: number) => ((Math.imul(h ^ (k * 2654435761), 1597334677) >>> 0) % 1000) / 1000
-  const shapes: React.ReactNode[] = []
-  if (motif === 0) {
-    for (let k = 5; k >= 1; k--) shapes.push(<circle key={k} cx={110} cy={52} r={k * 14} fill={k % 2 ? mid : bg} />)
-    shapes.push(<circle key="c" cx={110} cy={52} r={9} fill={ink} />)
-  } else if (motif === 1) {
-    const pick = Math.floor(rnd(1) * 40)
-    for (let y = 0; y < 5; y++)
-      for (let x = 0; x < 8; x++)
-        shapes.push(<circle key={x + "-" + y} cx={24 + x * 16} cy={20 + y * 15} r={y * 8 + x === pick ? 6 : 3} fill={y * 8 + x === pick ? ink : mid} />)
-  } else if (motif === 2) {
-    for (let k = 0; k < 6; k++) {
-      const y = 24 + k * 11
-      const a = 6 + rnd(k) * 8
-      shapes.push(
-        <path key={k} d={"M-4 " + y + " Q 20 " + (y - a) + " 40 " + y + " T 80 " + y + " T 120 " + y + " T 164 " + y} stroke={k === 3 ? ink : mid} strokeWidth={k === 3 ? 3 : 2} fill="none" />,
-      )
-    }
-  } else if (motif === 3) {
-    for (let k = 0; k < 13; k++) {
-      const bh = 14 + rnd(k) * 56
-      shapes.push(<rect key={k} x={18 + k * 10} y={84 - bh} width={6} height={bh} rx={3} fill={k === 6 ? ink : mid} />)
-    }
-  } else if (motif === 4) {
-    shapes.push(<circle key="f" cx={80} cy={50} r={34} fill="none" stroke={mid} strokeWidth={6} />)
-    shapes.push(<path key="a" d="M80 16 A34 34 0 0 1 112 62" fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" />)
-    shapes.push(<path key="h" d="M80 50 L80 30 M80 50 L94 58" stroke={deep} strokeWidth={3} strokeLinecap="round" />)
-  } else {
-    for (let k = 0; k < 3; k++)
-      shapes.push(<rect key={k} x={36 + k * 12} y={22 + k * 10} width={72} height={46} rx={6} fill={k === 2 ? "#fff" : mid} stroke={k === 2 ? ink : "none"} strokeWidth={2} />)
-    shapes.push(<rect key="l1" x={70} y={52} width={30} height={4} rx={2} fill={ink} />)
-    shapes.push(<rect key="l2" x={70} y={60} width={20} height={4} rx={2} fill={mid} />)
-  }
-  return (
-    <svg width="100%" height="100%" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id={id + "-g"} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={bg} />
-          <stop offset="1" stopColor={"hsl(" + hh + " 60% 88%)"} />
-        </linearGradient>
-      </defs>
-      <rect width="160" height="100" fill={"url(#" + id + "-g)"} />
-      {shapes}
-      <text x="12" y="90" fontSize="10" fontWeight="600" fill={deep} fontFamily="ui-sans-serif,system-ui,sans-serif" letterSpacing="0.4">
-        {name.slice(0, 18)}
-      </text>
-    </svg>
-  )
-}
-
 function ProjectSwatch({ name, hue }: { name: string; hue?: number }) {
   const hh = hue ?? hashString(name) % 360
   return <span style={{ width: 12, height: 12, borderRadius: 4, background: "hsl(" + hh + " 72% 55%)", display: "block" }} />
