@@ -89,8 +89,7 @@ const about = (
     </p>
     <p>
       Infrastructure: I run that same app's AWS setup with Terraform and Docker, including ECS, RDS, Lambda, and CloudWatch. At
-      Smucker I wrote a PowerShell pipeline on Intune and Autopilot that took device rollouts from 40 a month to 200 across 17
-      sites, and I led the move to a new Zabbix monitoring instance. I'm an AWS Certified Cloud Practitioner.
+      Smucker I automated device rollouts across 17 sites. I'm an AWS Certified Cloud Practitioner.
     </p>
     <p>
       AI engineering: Distill fine-tunes BERT to cut LLM prompts by 68%, LeadForge coordinates six LangGraph agents, and BuckeyeGrub
