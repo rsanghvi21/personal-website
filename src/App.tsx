@@ -96,9 +96,9 @@ const projects: QuietProject[] = [
   },
   {
     name: "LeadForge",
-    summary: "Six AI agents that find, research, and contact sales leads.",
+    summary: "Six AI agents that find, research, and contact sales leads. Best AI Hack runner-up at HackOHI/O.",
     description:
-      "LeadForge uses six AI agents to find sales leads, research them, write outreach, and book meetings. I co-built it at Hack OHI/O with LangGraph, FastAPI, and React.",
+      "LeadForge uses six AI agents to find and score sales leads, research them, write outreach, and book meetings. It can also generate a React prototype for a lead and call them with a real-time AI voice agent. I co-built it at HackOHI/O with LangGraph, FastAPI, and React, where it was runner-up for Best AI Hack.",
     year: "2025",
     tags: ["LangGraph", "FastAPI", "AWS"],
   },
@@ -163,6 +163,11 @@ const highlights: QuietHighlight[] = [
     detail: "NexHacks at Carnegie Mellon, for Distill",
     date: "Jan 2026",
     href: "https://devpost.com/software/distill-fnk4as",
+  },
+  {
+    title: "Best AI Hack, runner-up",
+    detail: "HackOHI/O at Ohio State (200+ teams, 800+ participants), for LeadForge",
+    date: "Oct 2025",
   },
 ]
 
