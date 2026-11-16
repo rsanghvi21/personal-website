@@ -1,0 +1,19 @@
+/* The portfolio component carries its own styles. This only keeps the page
+   behind it (overscroll, edges) the same colour as the active theme. */
+html,
+body {
+  margin: 0;
+  background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]),
+  html:not([data-theme="light"]) body {
+    background: #0c0c0e;
+  }
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: #0c0c0e;
+}
