@@ -211,7 +211,7 @@ export default function App() {
       location="Cleveland, OH"
       timeZone="America/New_York"
       email="rahulksanghvi21@gmail.com"
-      status="CSE at tOSU, class of 2028"
+      dot
       accent="#b4363f"
       defaultTheme="dark"
       avatar="/rahul.jpg"

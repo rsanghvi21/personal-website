@@ -51,6 +51,8 @@ export interface QuietPortfolioTemplateProps {
   avatar?: string | React.ReactNode
   /** A short line under the avatar's dot, e.g. "Open to new projects". Empty hides the dot. */
   status?: string
+  /** Show the pulsing dot on the avatar. Defaults to on whenever there is a status line. */
+  dot?: boolean
   /** Roles held now, each shown as a card. */
   currentRoles?: QuietRole[]
   /** Earlier roles, shown as a timeline under the current ones. */
@@ -314,6 +316,7 @@ export default function QuietPortfolioTemplate({
   email = "",
   avatar,
   status = "",
+  dot = !!status,
   currentRoles = [],
   previousRoles = DEFAULT_PREVIOUS,
   about,
@@ -470,7 +473,7 @@ export default function QuietPortfolioTemplate({
                     avatar ?? <DrawnAvatar id={uid} label={person} />
                   )}
                 </div>
-                {status ? <span className="qpt-dot" title={status} /> : null}
+                {dot ? <span className="qpt-dot" title={status || undefined} /> : null}
               </div>
               <div>
                 <h1 className="qpt-sr">{person}</h1>
