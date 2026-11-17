@@ -18,7 +18,7 @@ const currentRoles: QuietRole[] = [
   },
   {
     title: "Mentor",
-    company: "FIRST Robotics, STEMstangs",
+    company: "FIRST Tech Challenge, STEMstangs",
     period: "Apr 2024 – Present",
     href: "https://stemstangs.com/",
     summary: (
@@ -27,7 +27,7 @@ const currentRoles: QuietRole[] = [
         <a href="https://stemstangs.com/" target="_blank" rel="noreferrer">
           STEMstangs
         </a>{" "}
-        FIRST robotics team.
+        FIRST Tech Challenge team.
       </>
     ),
   },
