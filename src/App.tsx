@@ -14,7 +14,7 @@ const currentRoles: QuietRole[] = [
     period: "Aug 2025 – Present",
     location: "Columbus, OH",
     summary:
-      "Help maintain the robotics store website used by 400+ students and its AWS setup, and teach C/C++ and MATLAB labs to 115+ students.",
+      "Help maintain the robotics store website for 400+ students and the AWS setup behind it, and teach C/C++ and MATLAB labs to 115+ students.",
   },
   {
     title: "Mentor",
@@ -39,7 +39,7 @@ const previousRoles: QuietRole[] = [
     company: "The J.M. Smucker Co.",
     period: "May – Aug 2026",
     location: "Orrville, OH",
-    summary: "Automated hardware rollout, scaling from 40 to 200 devices a month across 17 sites.",
+    summary: "Automated hardware rollouts, scaling from 40 to 200 devices a month across 17 sites.",
   },
   {
     title: "VR Developer Intern",
@@ -69,7 +69,7 @@ const projects: QuietProject[] = [
   },
   {
     name: "Understudy",
-    summary: "Incident-response agent that tests every fix on live production twins before it touches production.",
+    summary: "Incident-response agent that tests every fix on live copies of production before applying it.",
     description:
       "When an alert fires, Understudy generates several candidate fixes, forks an isolated twin of production for each, mirrors live traffic into all of them, and scores the results against a shared set of invariants. The winning fix then goes to a Z3-backed safety kernel that can veto it before anything reaches production. I co-built it with a teammate for the Multi-App AI Agent Hackathon.",
     year: "2026",
