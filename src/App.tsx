@@ -171,17 +171,6 @@ const highlights: QuietHighlight[] = [
   },
 ]
 
-const education: QuietRole[] = [
-  {
-    title: "B.S. Computer Science and Engineering",
-    company: "The Ohio State University",
-    period: "Aug 2024 – May 2028",
-    location: "Columbus, OH",
-    summary:
-      "Specialization in AI, minor in business. GPA 3.7. Coursework includes data structures and algorithms, database systems, deep learning, full-stack web apps, low-level C, and computer organization.",
-  },
-]
-
 const about = (
   <>
     <p>
@@ -221,7 +210,6 @@ export default function App() {
       projects={projects}
       skills={skills}
       highlights={highlights}
-      education={education}
       socials={[
         { label: "GitHub", href: "https://github.com/rsanghvi21" },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/rahul-sanghvi-" },
